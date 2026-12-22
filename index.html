@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>การ์ดเชิญคอลลาจ Pemikar & Arram</title>
+<meta name="claude:search" content="เว็บการ์ดเชิญงานแต่งแบบคอลลาจสติกเกอร์ โทนฟ้าพาสเทลกับน้ำตาลเข้ม เปิดซองสีฟ้าที่มีดอกไฮเดรนเยียและตราครั่ง แล้วชิ้นส่วนการ์ดกระจายออกมาให้กดดู มีแผ่นเสียงเล่นเพลง หงส์สำหรับตอบรับ RSVP วงรีดูรายละเอียดงาน และโพลารอยด์เรื่องราวความรัก คล้าย wedding invitation scrapbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Cormorant+Garamond:wght@400;500;600&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: phone-width scrapbook column of die-cut stickers on warm paper; separate views for RSVP, details, story. */
+:root{--paper:#f7f4ee;--ivory:#fbf8f1;--sky:#a9bfdc;--sky2:#d3e0f0;--navy:#5f7ea6;--brown:#3d2c29;--brown2:#5a4440;--ink:#2d2523;--muted:#6f6460;
+--script:"Pinyon Script","Sarabun",cursive;--didone:"Bodoni Moda","Cormorant Garamond","Sarabun",serif;--serif:"Cormorant Garamond","Sarabun",serif;--th:"Sarabun",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--paper);color:var(--ink);font-family:var(--th);font-weight:300;line-height:1.65;-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums}
+body{background-image:radial-gradient(ellipse at 20% 0,#fff 0,transparent 55%),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .4  0 0 0 0 .35  0 0 0 .08 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>")}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--navy);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<!-- shared SVG defs -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="arches" width="40" height="56" patternUnits="userSpaceOnUse">
+      <rect width="40" height="56" fill="#f8f3ea"/>
+      <g fill="none" stroke="#c4b293" stroke-width="1" opacity=".6">
+        <path d="M4 56V24A16 16 0 0 1 36 24V56"/><path d="M10 56V26A10 10 0 0 1 30 26V56"/>
+        <path d="M0 8H40M0 12H40" opacity=".5"/><circle cx="20" cy="14" r="2.4"/>
+      </g>
+    </pattern>
+    <radialGradient id="wax" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#7a5a50"/><stop offset=".55" stop-color="#4a3230"/><stop offset="1" stop-color="#2e1d1c"/></radialGradient>
+    <filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".08" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+    <symbol id="seal" viewBox="-50 -50 100 100">
+      <g filter="url(#rough)"><circle r="44" fill="url(#wax)"/></g>
+      <circle r="31" fill="#3e2a28"/><circle r="31" fill="none" stroke="#7d5f55" stroke-width="1.4"/>
+      <text y="10" text-anchor="middle" font-family="Pinyon Script,cursive" font-size="28" fill="#a3857a" class="sealtxt">P&amp;A</text>
+      <ellipse cx="-14" cy="-22" rx="14" ry="6" fill="#fff" opacity=".12" transform="rotate(-30 -14 -22)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ===== 01 INTRO ENVELOPE ===== -->
+<style>
+#intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;background:inherit;background-color:#fbfaf7;transition:opacity 1s ease,visibility 0s 1s}
+#intro.gone{opacity:0;visibility:hidden}
+.iwrap{position:relative;width:min(82vw,430px);display:grid;justify-items:center;gap:22px}
+.from .nm{white-space:nowrap}
+.from{font-family:var(--script);font-size:clamp(2.1rem,9.5vw,3.4rem);color:var(--ink);line-height:1.05;text-align:center;max-width:100%;clip-path:inset(0 100% 0 0);animation:write 2.6s cubic-bezier(.5,0,.5,1) .5s forwards}
+@keyframes write{to{clip-path:inset(0 0 0 0)}}
+.cenv{position:relative;width:100%;aspect-ratio:1.45;perspective:1100px;cursor:pointer;filter:drop-shadow(0 22px 20px rgba(60,70,90,.22))}
+.cenv>*{position:absolute}
+.cenv .body{inset:0;background:linear-gradient(160deg,#b9cbe6,#a3badb);border-radius:4px}
+.cenv .side{inset:0;clip-path:polygon(0 0,46% 58%,0 100%);background:linear-gradient(90deg,#b4c7e3,#aec3e1)}
+.cenv .side.r{clip-path:polygon(100% 0,54% 58%,100% 100%);background:linear-gradient(270deg,#a9bfdd,#b0c4e1)}
+.cenv .bot{inset:0;clip-path:polygon(0 100%,50% 50%,100% 100%);background:linear-gradient(0deg,#b2c6e2,#bdd0ea)}
+.cenv .flap{left:0;top:0;width:100%;height:62%;transform-origin:top;transform-style:preserve-3d;z-index:3}
+.cenv .flap i{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);backface-visibility:hidden}
+.cenv .flap .ff{background:linear-gradient(175deg,#c6d6ec,#adc2df 80%)}
+/*liner*/.cenv .flap .fb{background:#f8f3ea url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='56'><rect width='40' height='56' fill='%23f8f3ea'/><g fill='none' stroke='%23c4b293' stroke-width='1' opacity='.6'><path d='M4 56V24A16 16 0 0 1 36 24V56'/><path d='M10 56V26A10 10 0 0 1 30 26V56'/><path d='M0 8H40M0 12H40' opacity='.5'/><circle cx='20' cy='14' r='2.4'/></g></svg>");transform:rotateX(180deg);clip-path:polygon(4% 100%,96% 100%,50% 7%)}
+.cenv .flap .fe{background:#a9bfdc;transform:rotateX(180deg);clip-path:polygon(0 100%,100% 100%,50% 0)}
+.cenv .inv{left:12%;top:24%;z-index:4;font-family:var(--script);font-size:clamp(1.6rem,7.5vw,2.4rem);line-height:1.05;color:#3c4a60;transform:rotate(-4deg);text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.cenv .wseal{left:50%;top:62%;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:5;filter:drop-shadow(0 3px 3px rgba(40,20,20,.4))}
+.cenv .hy{z-index:6;pointer-events:none;opacity:0}
+.cenv .hy.a{left:-15%;top:-24%;width:42%}
+.cenv .hy.b{right:-14%;bottom:-30%;width:40%;transform:scaleX(-1)}
+.cto{font-family:var(--didone);font-size:clamp(1.3rem,6vw,1.8rem);letter-spacing:.06em;min-height:1.4em;color:var(--ink)}
+.cto::after{content:"";display:inline-block;width:1px;height:.9em;background:var(--ink);margin-left:3px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.ihint{font-size:.8rem;color:var(--muted)}
+</style>
+<div id="intro" role="dialog" aria-label="เปิดการ์ดเชิญ">
+  <div class="iwrap">
+    <p class="from">From<br><span class="nm" data-f="short">Pemikar &amp; Arram</span></p>
+    <div class="cenv" id="cenv" role="button" tabindex="0" aria-label="เปิดซองการ์ดเชิญ">
+      <div class="body"></div><div class="side"></div><div class="side r"></div><div class="bot"></div>
+      <div class="flap" id="flap"><i class="ff"></i><i class="fe"></i><i class="fb"></i></div>
+      <p class="inv">You are<br>&nbsp;&nbsp;invited!</p>
+      <svg class="wseal" viewBox="-50 -50 100 100" aria-hidden="true"><use href="#seal" x="-50" y="-50" width="100" height="100"/></svg>
+      <svg class="hy a" viewBox="0 0 200 200" aria-hidden="true" data-hy="3"></svg>
+      <svg class="hy b" viewBox="0 0 200 200" aria-hidden="true" data-hy="7"></svg>
+    </div>
+    <p class="cto" id="cto" aria-live="polite"></p>
+    <p class="ihint">แตะที่ซองเพื่อเปิด</p>
+  </div>
+</div>
+
+<div id="veil" aria-hidden="true"></div>
+<canvas id="petals" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:101"></canvas>
+<!-- ===== MUSIC FAB ===== -->
+<style>
+.fab{position:fixed;right:14px;top:14px;z-index:60;width:46px;height:46px;border-radius:50%;background:repeating-radial-gradient(circle,#1c1818 0 2px,#2b2626 2px 3px);display:grid;place-items:center;box-shadow:0 6px 14px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .5s}
+.fab.show{opacity:1;pointer-events:auto}
+.fab::before{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--sky)}
+.fab span{position:relative;color:#33415a;font-size:.7rem;font-weight:600}
+.fabn{position:fixed;right:20px;top:68px;z-index:60;width:34px;height:34px;border-radius:50%;background:rgba(251,248,241,.95);color:var(--brown);font-size:.8rem;box-shadow:0 4px 10px rgba(0,0,0,.18);border:1px solid #e2d9cc;opacity:0;pointer-events:none;transition:opacity .5s,transform .2s}
+.fab.show~.fabn{opacity:1;pointer-events:auto}
+.fabn:hover{transform:scale(1.08)}
+.np{position:fixed;left:50%;top:16px;z-index:61;transform:translate(-50%,-140%);display:flex;gap:10px;align-items:center;background:rgba(61,44,41,.94);color:#f3ebe4;border-radius:999px;padding:8px 18px 8px 14px;box-shadow:0 8px 18px rgba(0,0,0,.25);transition:transform .5s cubic-bezier(.2,.8,.3,1.2);max-width:calc(100vw - 120px)}
+.np.show{transform:translate(-50%,0)}
+.np span{font-size:1.1rem}.np b{display:block;font-weight:500;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.np small{display:block;font-size:.7rem;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fab.on{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+<button class="fab" id="fab" type="button" aria-label="เล่นหรือหยุดเพลง"><span id="fabIc">▶</span></button>
+<button class="fabn" id="fabNext" type="button" aria-label="เปลี่ยนเพลง">⏭</button>
+<div class="np" id="np" role="status" aria-live="polite"><span>♪</span><div><b></b><small></small></div></div>
+
+<!-- ===== 02 COLLAGE (หน้าการ์ด) ===== -->
+<style>
+#v-invite{padding:28px 0 60px}
+.board{position:relative;width:min(100vw,480px);margin:0 auto;height:calc(min(100vw,480px)*2.86);container-type:inline-size}
+.stk{position:absolute;display:block;text-decoration:none;color:inherit;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.die{filter:drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff) drop-shadow(0 8px 9px rgba(40,35,40,.28))}
+a.stk:hover,button.stk:hover{transform:var(--r,rotate(0)) scale(1.04)}
+.stk svg{display:block;width:100%;height:auto;overflow:visible}
+.tag{position:absolute;font-family:var(--didone);font-size:2.1cqw;letter-spacing:.12em;color:var(--brown2);text-transform:uppercase;white-space:nowrap}
+/* open envelope */
+.oenv{left:30cqw;top:0;width:40cqw}
+/* vinyl */
+.vinyl{left:3cqw;top:42cqw;width:41cqw;aspect-ratio:1;border-radius:50%}
+.vinyl .disc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.18),transparent 40%),repeating-radial-gradient(circle,#151212 0 1.2cqw,#262121 1.2cqw 1.5cqw);box-shadow:0 8px 14px rgba(0,0,0,.35)}
+.vinyl .lab{position:absolute;inset:33%;border-radius:50%;background:radial-gradient(circle,#dde6f2,#a9bfdc);display:grid;place-items:center;box-shadow:inset 0 0 0 .6cqw #8ea6c8}
+.vinyl .lab b{width:7cqw;height:7cqw;border-radius:50%;background:#33415a;display:grid;place-items:center;color:#fff;font-size:2.6cqw}
+.vinyl.on .disc,.vinyl.on .lab{animation:spin 5s linear infinite}
+.vinyl .ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.vinyl .ring text{font-family:var(--didone);font-size:8.5px;letter-spacing:2.6px;fill:#f3efe8}
+/* date card */
+.date{left:52cqw;top:48cqw;width:42cqw;aspect-ratio:.8;background:var(--ivory);border:.4cqw solid #d9d2c4;box-shadow:inset 0 0 0 1.6cqw var(--ivory),inset 0 0 0 1.9cqw #9c8f80,0 9px 14px rgba(40,35,40,.22);display:grid;place-content:center;text-align:center;padding:4cqw;--r:rotate(1.5deg);transform:var(--r)}
+.date .d{font-family:var(--didone);font-size:9cqw;line-height:1}
+.date .m{font-family:var(--script);font-size:9.5cqw;line-height:1.05}
+.date .y{font-family:var(--didone);font-size:7.5cqw;line-height:1.1}
+.date small{display:block;margin-top:2cqw;font-family:var(--didone);font-size:2.3cqw;line-height:1.5;letter-spacing:.05em;text-transform:uppercase}
+/* brown badge */
+.badge{left:2cqw;top:80cqw;width:48cqw;--r:rotate(-3deg);transform:var(--r)}
+.badge .t{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#f3ebe4;padding:0 6cqw}
+.badge small{font-family:var(--didone);font-size:2.1cqw;letter-spacing:.12em;line-height:1.5;text-transform:uppercase;opacity:.85}
+.badge .n{font-family:var(--script);font-size:9.5cqw;line-height:1.05;margin-top:2cqw}
+.badge .n i{display:block;font-size:.7em;font-style:normal}
+/* small envelope */
+.senv{left:54cqw;top:108cqw;width:38cqw;--r:rotate(-2deg);transform:var(--r)}
+/* monogram */
+.mono{left:5cqw;top:146cqw;width:34cqw;--r:rotate(2deg);transform:var(--r)}
+/* swan */
+.swan{left:44cqw;top:142cqw;width:52cqw}
+.swan .k{position:absolute;right:-3cqw;top:5cqw;text-align:right;font-family:var(--script);color:var(--brown2);line-height:1;transform:rotate(-8deg)}
+.swan .k small{display:block;font-size:3.6cqw}.swan .k b{font-weight:400;font-size:9cqw}
+/* details oval */
+.dov{left:19cqw;top:188cqw;width:36cqw}
+.dov .t{position:absolute;left:0;right:0;top:30%;text-align:center;color:#41526b}
+.dov small{font-family:var(--didone);font-size:2.6cqw;letter-spacing:.1em}
+.dov .s{font-family:var(--script);font-size:10cqw;line-height:1}
+/* polaroid */
+.pola{left:56cqw;top:196cqw;width:38cqw;background:#fdfdfb;padding:2.6cqw 2.6cqw 9cqw;box-shadow:0 10px 16px rgba(40,35,40,.28);--r:rotate(5deg);transform:var(--r)}
+.pola .ph{aspect-ratio:.9;background:linear-gradient(160deg,#cfcfcf,#8d8d8d);position:relative;overflow:hidden;display:grid;place-content:center;justify-items:center;color:#fff;font-size:2.6cqw;text-align:center}
+.pola .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.pola .ph.filled span{display:none}
+.pola p{position:absolute;left:0;right:0;bottom:1.6cqw;text-align:center;font-family:var(--didone);font-size:2.2cqw;letter-spacing:.06em;line-height:1.35}
+.pola p i{display:block;font-family:var(--script);font-style:normal;font-size:4cqw;letter-spacing:0}
+/* hydrangea decor */
+.hyd{position:absolute;pointer-events:none;width:28cqw}
+.hint{position:absolute;left:0;right:0;top:274cqw;text-align:center;font-size:3.2cqw;color:var(--muted)}
+/* ---- ชิ้นที่กดได้: ขยับเบา ๆ ตลอด ---- */
+.vinyl::after{content:"";position:absolute;inset:-3%;border-radius:50%;border:2px solid rgba(143,170,210,.9);animation:ping 2.6s ease-out infinite;pointer-events:none}
+@keyframes ping{0%{transform:scale(1);opacity:.9}80%,100%{transform:scale(1.22);opacity:0}}
+.vinyl .lab b{animation:beat 2.6s ease-in-out infinite}
+@keyframes beat{0%,60%,100%{transform:scale(1)}70%{transform:scale(1.18)}80%{transform:scale(1)}}
+.swan{animation:bob 3.4s ease-in-out infinite .4s}
+@keyframes bob{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -1.6cqw;rotate:-2deg}}
+.dov{animation:sway 4s ease-in-out infinite .8s;transform-origin:50% 0}
+@keyframes sway{0%,100%{rotate:-2.5deg}50%{rotate:2.5deg}}
+.dov .tassel{transform-box:view-box;transform-origin:70px 178px;animation:swing 2.2s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(7deg)}50%{transform:rotate(-7deg)}}
+.pola{animation:wiggle 4.2s ease-in-out infinite 1.4s}
+@keyframes wiggle{0%,72%,100%{rotate:0deg;translate:0 0}78%{rotate:-4deg;translate:0 -1cqw}84%{rotate:3deg;translate:0 -1cqw}90%{rotate:-1.5deg;translate:0 0}}
+a.stk:hover,button.stk:hover,a.stk:hover .tassel{animation-play-state:paused}
+.swan .tail{transform-box:view-box;transform-origin:118px 150px;animation:wag 1.6s ease-in-out infinite}
+@keyframes wag{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(9deg)}}
+.swan .heart{transform-box:fill-box;transform-origin:center;animation:hb 1.8s ease-in-out infinite}
+@keyframes hb{0%,100%{transform:translateY(0) scale(1);opacity:.95}50%{transform:translateY(-6px) scale(1.15);opacity:1}}
+/* entrance */
+.board.pre .stk,.board.pre .hyd{opacity:0}
+</style>
+<main id="v-invite" class="view">
+  <div class="board pre" id="board">
+    <!-- opened envelope with liner -->
+    <div class="stk oenv" aria-hidden="true">
+      <svg viewBox="0 0 200 200">
+        <defs><linearGradient id="inside" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe7d9"/><stop offset="1" stop-color="#fbf7ef"/></linearGradient></defs>
+        <path d="M0 96 L100 0 L200 96 Z" fill="#a9bfdc"/>
+        <path d="M7 96 L100 7 L193 96 Z" fill="url(#arches)"/>
+        <path d="M7 96 L100 7 L193 96" fill="none" stroke="#e3d8c4" stroke-width="1.2"/>
+        <rect x="0" y="94" width="200" height="106" rx="3" fill="url(#inside)"/>
+        <path d="M0 94 H200" stroke="#a9bfdc" stroke-width="3"/>
+        <path d="M0 112 L100 152 L200 112 V197 Q200 200 197 200 H3 Q0 200 0 197 Z" fill="#b1c5e1"/>
+        <path d="M0 112 L100 152 L200 112" fill="none" stroke="#c9d8ee" stroke-width="1.2"/>
+        <path d="M0 200 L82 146M200 200 L118 146" stroke="#a2b8d8" stroke-width="1"/>
+        <path d="M0 112 L100 152 L200 112" fill="none" stroke="rgba(90,70,50,.12)" stroke-width="4" transform="translate(0 -2)"/>
+      </svg>
+    </div>
+
+    <button class="stk vinyl" id="vinyl" type="button" aria-label="กดเพื่อเล่นหรือหยุดเพลง">
+      <span class="disc"></span><span class="lab"><b id="vinIc">▶</b></span>
+      <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="rp" d="M60 60 m-46 0 a46 46 0 1 1 92 0"/></defs><text><textPath href="#rp" startOffset="50%" text-anchor="middle">CLICK TO LISTEN</textPath></text></svg>
+    </button>
+
+    <div class="stk date" aria-label="วันงาน">
+      <span class="d">11</span><span class="m">December</span><span class="y">2027</span>
+      <small>at 7:00 am<br><span data-f="venue">Amore Wedding Hall</span><br>Bangkok</small>
+    </div>
+
+    <svg class="hyd" style="left:-6cqw;top:70cqw" viewBox="0 0 200 200" aria-hidden="true" data-hy="11"></svg>
+
+    <div class="stk badge die" aria-label="ชื่อบ่าวสาว">
+      <svg viewBox="-6 -16 212 272" aria-hidden="true">
+        <path d="M18 0H82Q100-14 118 0H182A18 18 0 0 0 200 18V222A18 18 0 0 0 182 240H118Q100 254 82 240H18A18 18 0 0 0 0 222V18A18 18 0 0 0 18 0Z" fill="#3d2c29"/>
+        <path d="M18 0H82Q100-14 118 0H182A18 18 0 0 0 200 18V222A18 18 0 0 0 182 240H118Q100 254 82 240H18A18 18 0 0 0 0 222V18A18 18 0 0 0 18 0Z" fill="none" stroke="#a48c80" stroke-width="2" transform="translate(10 12) scale(.9)"/>
+      </svg>
+      <div class="t"><small>Please join us for<br>the wedding of</small><p class="n"><span data-f="bride">Pemikar</span><i>&amp;</i><span data-f="groom">Arram</span></p></div>
+    </div>
+
+    <div class="stk senv die" aria-hidden="true">
+      <svg viewBox="0 0 200 130"><rect width="200" height="130" rx="3" fill="#b3c6e2"/><path d="M0 0L100 74L200 0" fill="#c2d3ea" stroke="#9fb5d6" stroke-width="1"/><path d="M0 130L82 62M200 130L118 62" stroke="#9fb5d6" stroke-width="1"/><use href="#seal" x="78" y="52" width="44" height="44"/></svg>
+    </div>
+
+    <svg class="hyd" style="left:74cqw;top:96cqw" viewBox="0 0 200 200" aria-hidden="true" data-hy="19"></svg>
+
+    <div class="stk mono die" aria-label="โมโนแกรม P และ A">
+      <svg viewBox="0 0 140 190" aria-hidden="true">
+        <ellipse cx="70" cy="95" rx="68" ry="93" fill="#3d2c29"/>
+        <ellipse cx="70" cy="95" rx="61" ry="86" fill="#f6f1e8"/>
+        <ellipse cx="70" cy="95" rx="56" ry="81" fill="none" stroke="#3d2c29" stroke-width="1"/>
+        <g fill="none" stroke="#6b5550" stroke-width="1" stroke-linecap="round">
+          <path d="M98 40C104 52 100 64 92 70M98 40C110 44 114 56 108 66M98 40C92 30 84 30 80 36"/>
+          <path d="M44 150C36 140 38 126 48 120M44 150C32 148 26 136 30 126"/>
+          <circle cx="96" cy="56" r="5"/><circle cx="104" cy="48" r="4"/><circle cx="38" cy="136" r="5"/>
+        </g>
+        <path d="M30 150L110 40" stroke="#3d2c29" stroke-width="1.2"/>
+        <text x="50" y="92" text-anchor="middle" font-family="Bodoni Moda,serif" font-size="46" fill="#2d2523">P</text>
+        <text x="92" y="146" text-anchor="middle" font-family="Bodoni Moda,serif" font-size="46" fill="#2d2523">A</text>
+      </svg>
+    </div>
+
+    <a class="stk swan" href="#rsvp" aria-label="แมวส้มถือซองจดหมาย Kindly RSVP ตอบรับการเข้าร่วมงาน">
+      <svg viewBox="0 0 220 170" aria-hidden="true" class="die">
+        <g class="tail"><path d="M116 150C148 152 162 126 152 104C147 92 154 82 164 88" fill="none" stroke="#7a4220" stroke-width="17" stroke-linecap="round"/><path d="M116 150C148 152 162 126 152 104C147 92 154 82 164 88" fill="none" stroke="#f39a3d" stroke-width="13" stroke-linecap="round"/><path d="M150 130l9-4M154 112l9 1M150 97l8 5" stroke="#d9742a" stroke-width="3.2" stroke-linecap="round"/></g>
+        <ellipse cx="80" cy="128" rx="47" ry="38" fill="#f39a3d" stroke="#7a4220" stroke-width="2"/>
+        <path d="M44 118c6 2 10 0 12-4M112 116c-6 2-10 0-12-4" stroke="#d9742a" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+        <ellipse cx="80" cy="138" rx="27" ry="24" fill="#fde8cc"/>
+        <path d="M36 52L31 12L68 36Z" fill="#f39a3d" stroke="#7a4220" stroke-width="2" stroke-linejoin="round"/><path d="M41 45L38 22L60 37Z" fill="#f6b9c4"/>
+        <path d="M122 52L127 12L90 36Z" fill="#f39a3d" stroke="#7a4220" stroke-width="2" stroke-linejoin="round"/><path d="M117 45L120 22L98 37Z" fill="#f6b9c4"/>
+        <ellipse cx="79" cy="72" rx="51" ry="43" fill="#f39a3d" stroke="#7a4220" stroke-width="2"/>
+        <path d="M79 31v12M68 34l3 10M90 34l-3 10" stroke="#d9742a" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M30 70l10 2M30 82l10-1M128 70l-10 2M128 82l-10-1" stroke="#d9742a" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="79" cy="90" rx="24" ry="15" fill="#fde8cc"/>
+        <ellipse cx="59" cy="73" rx="8" ry="10" fill="#2d2523"/><ellipse cx="99" cy="73" rx="8" ry="10" fill="#2d2523"/>
+        <circle cx="62" cy="69" r="3.2" fill="#fff"/><circle cx="102" cy="69" r="3.2" fill="#fff"/><circle cx="57" cy="77" r="1.5" fill="#fff"/><circle cx="97" cy="77" r="1.5" fill="#fff"/>
+        <ellipse cx="44" cy="88" rx="8" ry="5" fill="#f58ea0" opacity=".55"/><ellipse cx="114" cy="88" rx="8" ry="5" fill="#f58ea0" opacity=".55"/>
+        <path d="M75 84h8l-4 5z" fill="#e2708a" stroke="#a24a5c" stroke-width="1" stroke-linejoin="round"/>
+        <path d="M79 89v3M71 92q4 5 8 0q4 5 8 0" fill="none" stroke="#7a4220" stroke-width="1.8" stroke-linecap="round"/>
+        <g stroke="#7a4220" stroke-width="1.2" stroke-linecap="round" opacity=".7"><path d="M58 90l-24-3M58 95l-23 4M100 90l24-3M100 95l23 4"/></g>
+        <g transform="rotate(-6 80 140)"><rect x="56" y="122" width="48" height="32" rx="3" fill="#b3c6e2" stroke="#7d95ba" stroke-width="1.4"/><path d="M56 123L80 141L104 123" fill="none" stroke="#7d95ba" stroke-width="1.4"/><circle cx="80" cy="140" r="5" fill="#3e2a28"/><path d="M78 139.5l2 2 2.4-2.6" stroke="#a3857a" stroke-width=".8" fill="none"/></g>
+        <ellipse cx="60" cy="150" rx="12" ry="9" fill="#f39a3d" stroke="#7a4220" stroke-width="2"/><ellipse cx="100" cy="150" rx="12" ry="9" fill="#f39a3d" stroke="#7a4220" stroke-width="2"/>
+        <path d="M55 153v-4M60 154v-5M65 153v-4M95 153v-4M100 154v-5M105 153v-4" stroke="#7a4220" stroke-width="1.3" stroke-linecap="round"/>
+        <path class="heart" d="M140 34c-4-7-14-4-12 3c1 5 12 12 12 12s11-7 12-12c2-7-8-10-12-3z" fill="#f58ea0" stroke="#b2546a" stroke-width="1.2"/>
+      </svg>
+      <span class="k"><small>Kindly</small><b>Rsvp</b></span>
+    </a>
+
+    <a class="stk dov" href="#details" aria-label="Click for the details ดูรายละเอียดงาน">
+      <svg viewBox="0 0 140 300" aria-hidden="true">
+        <g class="die"><ellipse cx="70" cy="90" rx="68" ry="88" fill="#a9bfdc"/><ellipse cx="70" cy="90" rx="60" ry="80" fill="none" stroke="#fff" stroke-width="1.4"/><ellipse cx="70" cy="90" rx="56" ry="76" fill="none" stroke="#fff" stroke-width=".6"/>
+        <g fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"><path d="M56 40C52 30 60 24 64 32C66 36 62 42 58 44C66 44 74 42 70 34M84 40C88 30 80 24 76 32C74 36 78 42 82 44C74 44 66 42 70 34"/><path d="M52 48H88"/></g></g>
+        <g class="tassel">
+        <path d="M70 178V214" stroke="#3d5560" stroke-width="2"/>
+        <circle cx="70" cy="218" r="7" fill="#3d5560"/><path d="M62 222H78L80 230H60Z" fill="#46616d"/>
+        <g stroke="#3d5560" stroke-width="1.6" stroke-linecap="round"><path d="M61 230L56 290M64 230L62 292M67 230L66 294M70 230L70 295M73 230L74 294M76 230L78 292M79 230L84 290"/></g></g>
+      </svg>
+      <span class="t"><small>CLICK FOR THE</small><br><span class="s">Details</span></span>
+    </a>
+
+    <svg class="hyd" style="left:-4cqw;top:178cqw;width:24cqw" viewBox="0 0 200 200" aria-hidden="true" data-hy="23"></svg>
+
+    <a class="stk pola" href="#story" aria-label="ดูเรื่องราวความรักของเรา">
+      <span class="ph slot" data-k="polaroid"><span>📷<br>รูปคู่ 1080×1200 px</span></span>
+      <p>Click to see<br>our love story<i>P + A</i></p>
+    </a>
+    <p class="hint">แตะที่ชิ้นต่าง ๆ เพื่อฟังเพลง ตอบรับ และดูรายละเอียด</p>
+  </div>
+</main>
+
+<!-- ===== 03 RSVP ===== -->
+<style>
+.view.sub{min-height:100vh;animation:vin .6s ease both}
+@keyframes vin{from{opacity:0;transform:translateY(14px)}}
+.band{background:var(--sky);color:var(--ink);text-align:center;padding:64px 20px 46px}
+.band h1{font-family:var(--didone);font-weight:400;font-size:clamp(2rem,9vw,3.4rem);letter-spacing:.02em;line-height:1.1}
+.band .dt{font-family:var(--didone);font-size:clamp(1.2rem,5vw,1.6rem);margin-top:8px}
+.band .dt i{font-family:var(--script);font-style:normal;font-size:1.35em}
+.band .vn{font-family:var(--serif);font-size:clamp(1.1rem,4.4vw,1.4rem);margin-top:6px}
+.bl span{display:inline-block;white-space:pre;animation:unblur 1.4s ease both}
+@keyframes unblur{from{filter:blur(10px);opacity:0}}
+.wrapc{width:min(92vw,560px);margin:0 auto;padding:36px 0 56px}
+.lead{text-align:center;font-size:1.02rem}
+.lead b{font-weight:600}
+.lead h2{font-family:var(--serif);font-weight:600;font-size:1.4rem;margin-bottom:6px}
+form{display:grid;gap:22px;margin-top:30px}
+.fl{display:grid;gap:8px}
+.fl>label,.fl>legend{font-size:.95rem;font-weight:500}
+fieldset{border:0;padding:0}
+input[type=text],textarea{font:inherit;width:100%;border:1px solid #c9c2b8;background:#fff;border-radius:6px;padding:11px 12px;color:var(--ink)}
+textarea{min-height:80px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(95,126,166,.2)}
+.opts{display:grid;gap:8px}
+.opts.row{grid-template-columns:repeat(5,1fr)}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0}
+.opt span{display:block;background:#e9e7e3;border-radius:6px;padding:10px 14px;transition:background .2s,color .2s;cursor:pointer;text-align:left}
+.opts.row .opt span{text-align:center;padding:10px 4px}
+.opt input:checked+span{background:var(--navy);color:#fff}
+.opt input:focus-visible+span{outline:2px solid var(--navy);outline-offset:2px}
+.send{background:var(--sky);color:var(--ink);border-radius:999px;padding:13px;font-weight:500;font-size:1.02rem;transition:filter .2s}
+.send:hover{filter:brightness(.95)}
+.err{color:#a43a3a;font-size:.9rem;min-height:1.2em}
+.thanks{text-align:center;padding:30px 0}
+.thanks h3{font-family:var(--script);font-weight:400;font-size:3rem;color:var(--navy)}
+.foot{background:var(--brown);color:#efe6df;text-align:center;padding:46px 20px 50px}
+.foot .dt{font-family:var(--didone);font-size:1.3rem}.foot .dt i{font-family:var(--script);font-style:normal;font-size:1.5em}
+.foot h3{font-family:var(--didone);font-weight:400;font-size:clamp(1.8rem,8vw,2.6rem);letter-spacing:.03em}
+.back{display:inline-block;margin-top:14px;font-family:var(--didone);font-size:.9rem;letter-spacing:.12em;color:#efe6df;text-decoration:underline;text-underline-offset:5px}
+</style>
+<section id="v-rsvp" class="view sub" hidden>
+  <header class="band"><h1 class="bl" data-blur="names">PEMIKAR &amp; ARRAM</h1><p class="dt bl">11TH <i>December</i> 2027</p><p class="vn bl"><span data-f="venue">Amore Wedding Hall</span>, Bangkok</p></header>
+  <div class="wrapc">
+    <div class="lead"><h2>We're getting married!</h2><p>เราจะดีใจมากถ้าคุณและคนที่คุณรักมาร่วมเป็นส่วนหนึ่งในวันพิเศษของเรา<br>กรุณาตอบรับภายใน <b>11 พฤศจิกายน 2570</b> เพื่อให้เราเตรียมทุกอย่างได้ดีที่สุด<br>แล้วพบกันนะ!</p></div>
+    <form id="form" novalidate>
+      <div class="fl"><label for="fName">ชื่อของคุณ / Your name</label><input id="fName" type="text" autocomplete="name"></div>
+      <fieldset class="fl"><legend>คุณจะมาร่วมงานไหม? / Are you coming?</legend>
+        <div class="opts"><label class="opt"><input type="radio" name="att" value="yes" checked><span>มาแน่นอน ไม่พลาด!</span></label><label class="opt"><input type="radio" name="att" value="no"><span>เสียดาย มาไม่ได้</span></label></div></fieldset>
+      <fieldset class="fl" id="gWrap"><legend>มากี่ท่าน (รวมตัวคุณ)? / How many?</legend>
+        <div class="opts row"><label class="opt"><input type="radio" name="g" value="1" checked><span>1</span></label><label class="opt"><input type="radio" name="g" value="2"><span>2</span></label><label class="opt"><input type="radio" name="g" value="3"><span>3</span></label><label class="opt"><input type="radio" name="g" value="4"><span>4</span></label><label class="opt"><input type="radio" name="g" value="5+"><span>มากกว่า</span></label></div></fieldset>
+      <div class="fl" id="dWrap"><label for="fDiet">ข้อจำกัดด้านอาหาร / Dietary restrictions</label><input id="fDiet" type="text"></div>
+      <div class="fl"><label for="fSong">อยากให้เปิดเพลงอะไรในงาน? / Nominate a song</label><input id="fSong" type="text"></div>
+      <div class="fl"><label for="fMsg">ข้อความอวยพร / Message</label><textarea id="fMsg"></textarea></div>
+      <p class="err" id="err" role="alert"></p>
+      <button class="send" type="submit" id="sub">ส่งคำตอบรับ · RSVP now</button>
+    </form>
+    <div class="thanks" id="thanks" hidden role="status"><h3>Thank you</h3><p id="thanksTxt"></p></div>
+  </div>
+  <footer class="foot"><p class="dt">11TH <i>December</i> 2027</p><h3>PEMIKAR &amp; ARRAM</h3><a class="back" href="#invite">BACK TO INVITATION</a></footer>
+</section>
+
+<!-- ===== 04 DETAILS ===== -->
+<style>
+.dhead{background:var(--sky);text-align:center;padding:64px 20px 44px}
+.dhead h1{font-family:var(--script);font-weight:400;font-size:clamp(2.8rem,13vw,4.2rem);line-height:1}
+.dhead h1 b{display:block;font-family:var(--didone);font-weight:400;font-size:.55em;letter-spacing:.06em;margin-top:6px}
+.dhead p{max-width:34ch;margin:14px auto 0}
+.cd{display:flex;justify-content:center;gap:18px;margin-top:18px}
+.cd div{min-width:54px}.cd b{display:block;font-family:var(--didone);font-weight:400;font-size:1.9rem;line-height:1;font-variant-numeric:lining-nums tabular-nums}.cd small{font-size:.7rem;letter-spacing:.12em}
+.ghead{font-family:var(--didone);font-weight:400;text-align:center;font-size:clamp(2rem,9vw,2.8rem);letter-spacing:.04em;margin:44px 0 22px}
+.ghead i{font-family:var(--script);font-style:normal;font-size:1.5em;margin-right:-.06em}
+.frame{border:5px solid var(--sky);outline:1.5px solid var(--sky);outline-offset:5px;background:#fff;padding:26px 22px;text-align:center;margin:0 6px 30px}
+.frame svg.ill{width:110px;height:110px;display:block;margin:0 auto 6px}
+.frame h3{font-family:var(--script);font-weight:400;font-size:2.4rem;line-height:1.1;margin-bottom:8px}
+.sched{list-style:none;padding:0;display:grid;gap:12px;text-align:left;max-width:360px;margin:6px auto 0}
+.sched li{display:grid;grid-template-columns:96px 1fr;gap:10px}
+.sched time{font-family:var(--didone);color:var(--navy);font-variant-numeric:lining-nums}
+.sched small{display:block;color:var(--muted)}
+.dcs{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;gap:12px 26px;margin-top:12px}
+.dcs span{display:grid;justify-items:center;font-size:.78rem;color:var(--muted)}
+.dcs svg{width:52px;height:52px}
+.evt{text-align:center;margin-top:10px}
+.sprig{width:110px;height:84px;display:block;margin:0 auto}
+.evh{font-family:var(--didone);font-weight:400;font-size:clamp(1.9rem,8.5vw,2.6rem);letter-spacing:.02em;line-height:1.1;margin-top:4px}
+.evd{font-family:var(--didone);letter-spacing:.12em;margin-bottom:18px}
+.evt .sched{max-width:none;gap:0;margin:0;border-top:1px solid #2d2523}
+.evt .sched li{grid-template-columns:96px 1fr;padding:14px 4px;border-bottom:1px solid #2d2523;align-items:center}
+.evt .sched time{color:var(--ink);font-size:1rem}
+.mapcard{display:block;margin-top:16px;text-decoration:none;color:var(--ink);border:1px solid #dfe5ec}
+.mapcard svg{display:block;width:100%;height:auto;transition:filter .3s}
+.mapcard:hover svg{filter:brightness(.96)}
+.mapcard span{display:block;padding:10px;font-family:var(--didone);letter-spacing:.08em;font-size:.95rem}
+.ctr{text-align:center}
+.dots{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;gap:16px 26px;margin:18px 0 10px}
+.dots span{display:grid;justify-items:center;gap:6px;font-size:.8rem;color:var(--muted)}
+.dots svg{width:84px;height:58px;filter:drop-shadow(0 3px 4px rgba(40,40,60,.18));transition:transform .3s}
+.dots span:hover svg{transform:rotate(-8deg) scale(1.08)}
+.faq{text-align:center;display:grid;gap:8px}
+.faq h4{font-family:var(--didone);font-weight:400;font-size:1.05rem;letter-spacing:.12em;line-height:1.5;margin-top:18px}
+.pill{justify-self:center;display:inline-block;background:var(--brown);color:#f3ebe4;text-decoration:none;border-radius:999px;padding:12px 34px;font-family:var(--didone);letter-spacing:.06em;font-size:1.05rem;margin-top:6px;transition:filter .2s}
+.pill:hover{filter:brightness(1.2)}
+.reg{text-align:center;margin-top:46px}
+.reg svg{width:80px;height:60px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease var(--rd,0ms),transform .9s cubic-bezier(.2,.7,.2,1) var(--rd,0ms)}
+.rv.in{opacity:1;transform:none}
+.tx .ch{display:inline-block;white-space:pre;opacity:0;filter:blur(8px)}
+.tx.in .ch{animation:chIn 1s ease var(--cd,0s) forwards}
+@keyframes chIn{to{opacity:1;filter:blur(0)}}
+#veil{position:fixed;inset:0;z-index:90;background:#fff;opacity:0;pointer-events:none;transition:opacity .35s ease}
+#veil.on{opacity:1}
+.mapbtn{display:inline-block;margin-top:14px;background:var(--sky);color:var(--ink);text-decoration:none;border-radius:999px;padding:11px 24px;font-weight:500}
+.mapbtn:hover{filter:brightness(.95)}
+</style>
+<section id="v-details" class="view sub" hidden>
+  <header class="dhead"><h1>Our Wedding's<b>DETAILS</b></h1><p>ทุกอย่างที่คุณต้องรู้สำหรับวันสำคัญของเรา</p>
+    <div class="cd" aria-label="นับถอยหลัง"><div><b id="cdD">0</b><small>DAYS</small></div><div><b id="cdH">0</b><small>HOURS</small></div><div><b id="cdM">0</b><small>MIN</small></div></div></header>
+  <div class="wrapc">
+    <section class="evt">
+      <svg class="sprig" viewBox="0 0 120 90" aria-hidden="true" fill="none" stroke="#2d2523" stroke-width="1" stroke-linecap="round"><path d="M60 88C58 66 56 46 50 26M60 88C64 70 72 54 84 40M60 88C60 70 62 52 66 34"/><path d="M50 26c-8-4-12-12-8-18 6 2 10 10 8 18zM50 26c6-6 14-6 18-2-6 4-12 4-18 2z"/><circle cx="66" cy="30" r="6"/><circle cx="66" cy="30" r="2.5"/><path d="M84 40c2-8 10-12 16-10-2 8-10 12-16 10z"/><path d="M56 60c-10-2-16 2-18 8 8 2 14 0 18-8zM64 58c8-6 16-4 20 0-6 4-14 4-20 0z"/><circle cx="40" cy="44" r="4"/><path d="M44 46L54 56"/></svg>
+      <h2 class="evh">THE DAY'S EVENTS</h2><p class="evd">11 DECEMBER 2027</p>
+      <ul class="sched">
+        <li><time>07:00</time><span>แขกลงทะเบียน<small>รับของที่ระลึกหน้างาน</small></span></li>
+        <li><time>07:30</time><span>พิธีสงฆ์และนิมนต์พระ</span></li>
+        <li><time>08:00</time><span>พิธีสู่ขอ</span></li>
+        <li><time>10:00</time><span>พิธีหลั่งน้ำพระพุทธมนต์และพิธีรับไหว้</span></li>
+        <li><time>11:00<br>– 14:00</time><span>งานเลี้ยงฉลองมงคลสมรส<small>ถ่ายภาพหมู่กับแขก</small></span></li>
+      </ul>
+    </section>
+
+    <h2 class="ghead"><i>G</i>UEST INFO</h2>
+    <article class="frame">
+      <svg class="ill" viewBox="0 0 110 110" aria-hidden="true" fill="none" stroke="#2d2523" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 92H92"/><path d="M26 92V50H84V92"/><path d="M20 50L55 24L90 50"/><path d="M47 92V68A8 8 0 0 1 63 68V92"/><path d="M33 60h8v10h-8zM69 60h8v10h-8z"/><path d="M55 14v10M50 18h10" stroke-width="1"/><path d="M30 92c-2-6 2-10 6-8M80 92c2-6-2-10-6-8" stroke-width=".8"/></svg>
+      <h3>The Venue</h3>
+      <p><b data-f="venue">Amore Wedding Hall</b><br>กรุงเทพมหานคร</p>
+      <a class="mapcard" id="mapLink" href="https://maps.app.goo.gl/YMicJJ7Zc9MUKCJr5" target="_blank" rel="noopener" aria-label="เปิดแผนที่ Amore Wedding Hall ใน Google Maps">
+        <svg viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="#e9edf1"/><path d="M0 110C80 90 140 140 300 100V150H0Z" fill="#c9d8e8"/><g stroke="#fff" stroke-width="7" fill="none"><path d="M-5 50L305 70"/><path d="M90-5L130 155"/><path d="M220-5L200 155"/></g><g stroke="#d6dde4" stroke-width="2"><path d="M-5 20L305 30M40-5L60 155M260-5L280 155M-5 90L180 80"/></g><g transform="translate(165 62)"><path d="M0 0C-10-13-13-20-13-25A13 13 0 1 1 13-25C13-20 10-13 0 0Z" fill="#3d2c29"/><circle cy="-25" r="5" fill="#fff"/></g></svg>
+        <span>CLICK TO OPEN THE MAP</span>
+      </a>
+    </article>
+    <article class="frame">
+      <svg class="ill" viewBox="0 0 110 110" aria-hidden="true" fill="none" stroke="#2d2523" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 74h82v12H14z"/><path d="M24 74l8-26h46l8 26"/><path d="M38 48l4-12h26l4 12"/><circle cx="32" cy="88" r="7"/><circle cx="78" cy="88" r="7"/><path d="M48 60h14"/></svg>
+      <h3>Parking</h3>
+      <p>จะแจ้งรายละเอียดเพิ่มเติม</p>
+    </article>
+
+    <h2 class="ghead"><i>D</i>ress <i>C</i>ode</h2>
+    <p class="ctr">แต่งกายสุภาพ ในโทนสีต่อไปนี้</p>
+    <div class="dots" id="dcs"></div>
+
+    <h2 class="ghead"><i>F</i>AQS</h2>
+    <div class="faq">
+      <h4>WHAT IS THE DEADLINE FOR RSVP?</h4><p>กรุณาตอบรับภายใน 11 พฤศจิกายน 2570 เพื่อให้เราเตรียมงานได้ดีที่สุด</p>
+      <a class="pill" href="#rsvp">RSVP HERE</a>
+      <h4>WHAT IF I HAVE DIETARY RESTRICTIONS?</h4><p>แจ้งข้อจำกัดด้านอาหารได้ในฟอร์มตอบรับ เราอยากให้ทุกคนอิ่มอร่อยไปด้วยกัน</p>
+      <h4>CAN I BRING MY KIDS?</h4><p>เด็ก ๆ มาร่วมงานได้ กรุณานับรวมในจำนวนผู้ร่วมงานตอนตอบรับ</p>
+      <h4>CAN WE TAKE PHOTOS?</h4><p>ถ่ายรูปได้ตามสบาย ยกเว้นช่วงพิธีสงฆ์ ขอให้ช่างภาพของงานเก็บภาพแทน</p>
+    </div>
+
+    <section class="reg">
+      <svg viewBox="0 0 80 60" aria-hidden="true" fill="none" stroke="#2d2523" stroke-width="1.3"><circle cx="31" cy="38" r="15"/><circle cx="49" cy="38" r="15"/><path d="M24 20l7-8 7 8-7 6z"/><path d="M27 15h8" stroke-width=".8"/></svg>
+      <h2 class="ghead" style="margin-top:6px"><i>R</i>EGISTRY</h2>
+      <p>การมาร่วมงานของคุณคือของขวัญที่มีค่าที่สุดสำหรับเรา<br>หากต้องการร่วมอวยพรเพิ่มเติม รายละเอียดจะแจ้งให้ทราบภายหลัง</p>
+    </section>
+  </div>
+  <footer class="foot"><p class="dt">11TH <i>December</i> 2027</p><h3>PEMIKAR &amp; ARRAM</h3><a class="back" href="#invite">BACK TO INVITATION</a></footer>
+</section>
+
+<!-- ===== 05 STORY ===== -->
+<style>
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:26px 18px;margin-top:10px}
+.pg{background:#fdfdfb;padding:8px 8px 34px;box-shadow:0 8px 14px rgba(40,35,40,.2);position:relative}
+.pg:nth-child(odd){transform:rotate(-2.5deg)}.pg:nth-child(even){transform:rotate(2deg) translateY(10px)}
+.pg .ph{aspect-ratio:4/5;background:linear-gradient(160deg,#d9d6d0,#a8a39b);position:relative;display:grid;place-content:center;text-align:center;color:#fff;font-size:.72rem;overflow:hidden}
+.pg .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pg .ph.filled span{display:none}
+.pg p{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-family:var(--script);font-size:1.3rem;line-height:1}
+.tl{display:grid;gap:22px;margin:46px 0 0;border-left:1px solid var(--sky);padding-left:22px}
+.tl article{position:relative}.tl article::before{content:"";position:absolute;left:-27px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--navy)}
+.tl small{font-family:var(--didone);color:var(--navy);letter-spacing:.1em}
+.tl h3{font-weight:500;font-size:1.1rem}
+.tl p{color:var(--muted)}
+.note{font-size:.78rem;color:var(--muted);text-align:center;margin-top:18px}
+</style>
+<section id="v-story" class="view sub" hidden>
+  <header class="dhead"><h1>Our Love<b>STORY</b></h1><p>การเดินทางของช่วงเวลาเล็ก ๆ ที่พาเรามาถึงวันนี้</p></header>
+  <div class="wrapc">
+    <div class="pgrid">
+      <figure class="pg"><span class="ph slot" data-k="s1"><span>📷 รูปที่ 1<br>1200×1500 px</span></span><p>First met</p></figure>
+      <figure class="pg"><span class="ph slot" data-k="s2"><span>📷 รูปที่ 2<br>1200×1500 px</span></span><p>Together</p></figure>
+      <figure class="pg"><span class="ph slot" data-k="s3"><span>📷 รูปที่ 3<br>1200×1500 px</span></span><p>Adventures</p></figure>
+      <figure class="pg"><span class="ph slot" data-k="s4"><span>📷 รูปที่ 4<br>1200×1500 px</span></span><p>The proposal</p></figure>
+    </div>
+    <div class="tl">
+      <article><small>2019</small><h3>วันแรกที่พบกัน</h3><p>พบกันครั้งแรก บทสนทนาสั้น ๆ ที่ยาวนานกว่าที่คิด</p></article>
+      <article><small>2022</small><h3>ตกลงใช้ชีวิตไปด้วยกัน</h3><p>เริ่มต้นบ้านหลังเล็ก ๆ ที่เต็มไปด้วยเสียงหัวเราะ</p></article>
+      <article><small>2025</small><h3>คำขอที่รอคอย</h3><p>คำว่า “ตกลง” ที่เปลี่ยนทุกอย่าง</p></article>
+    </div>
+    <p class="note">ปีและข้อความในเรื่องราวเป็นตัวอย่าง แก้เป็นของจริงได้</p>
+  </div>
+  <footer class="foot"><p class="dt">11TH <i>December</i> 2027</p><h3>PEMIKAR &amp; ARRAM</h3><a class="back" href="#invite">BACK TO INVITATION</a></footer>
+</section>
+
+<script>
+const CFG={
+  bride:"Pemikar",groom:"Arram",short:"Pemikar & Arram",venue:"Amore Wedding Hall",
+  mapUrl:"https://maps.app.goo.gl/YMicJJ7Zc9MUKCJr5",when:"2027-12-11T07:00:00+07:00",
+  /* ใส่ path รูปเมื่อพร้อม: polaroid 1080x1200 px, s1-s4 1200x1500 px (JPG/WebP ไม่เกิน 500 KB) */
+  photos:{polaroid:"",s1:"",s2:"",s3:"",s4:""}
+};
+document.querySelectorAll("[data-f]").forEach(e=>{const v=CFG[e.dataset.f];if(v)e.textContent=v});
+document.getElementById("mapLink").href=CFG.mapUrl;
+document.querySelectorAll(".slot[data-k]").forEach(el=>{const u=CFG.photos[el.dataset.k];if(!u)return;const i=new Image();i.alt="รูปคู่บ่าวสาว";i.onload=()=>{el.appendChild(i);el.classList.add("filled")};i.src=u});
+
+/* ---------- hydrangea generator (seeded, every cluster different) ---------- */
+function rng(seed){let s=seed|0;return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hydrangea(seed){
+  const R=rng(seed*977+3);let o="";
+  const pal=["#9db7de","#b9cdec","#d6e2f4","#eef3fb","#ffffff","#8eaad6","#c3d3ee"];
+  // trailing greenery
+  for(let v=0;v<3;v++){let x=70+R()*60,y=120,d=`M${x} ${y}`;const pts=[];for(let i=0;i<6;i++){x+=(R()-.5)*16;y+=12+R()*8;d+=` L${x.toFixed(1)} ${y.toFixed(1)}`;pts.push([x,y])}
+    o+=`<path d="${d}" fill="none" stroke="#7d9468" stroke-width="1.1"/>`;pts.forEach((p,i)=>{if(i%2)o+=`<ellipse cx="${p[0]+3}" cy="${p[1]}" rx="4" ry="2" fill="#93ab7c" transform="rotate(${R()*80-40} ${p[0]} ${p[1]})"/>`})}
+  // leaves
+  for(let l=0;l<4;l++){const a=-40+R()*260;o+=`<path d="M0 0C14-10 40-10 54 0C40 10 14 10 0 0Z" fill="${R()<.5?"#8ea779":"#a7bd8f"}" transform="translate(100 104) rotate(${a.toFixed(0)}) translate(34 0)"/><path d="M0 0H50" stroke="#6f8860" stroke-width=".6" transform="translate(100 104) rotate(${a.toFixed(0)}) translate(36 0)"/>`}
+  // florets
+  const F=[];for(let i=0;i<70;i++){const a=R()*6.283,r=Math.sqrt(R())*58;F.push([100+Math.cos(a)*r*1.05,98+Math.sin(a)*r*.9,7+R()*5])}
+  F.sort((a,b)=>a[1]-b[1]).forEach(f=>{const c=pal[Math.floor(R()*pal.length)],rot=R()*90;
+    o+=`<g transform="translate(${f[0].toFixed(1)} ${f[1].toFixed(1)}) rotate(${rot.toFixed(0)}) scale(${(f[2]/10).toFixed(2)})">`;
+    for(let k=0;k<4;k++)o+=`<path d="M0 0C-6-2-7-10-1-11C5-11 6-3 0 0Z" fill="${c}" stroke="#8aa2c8" stroke-width=".35" transform="rotate(${k*90})"/>`;
+    o+=`<circle r="1.3" fill="#7c93bd"/></g>`});
+  return o;
+}
+document.querySelectorAll("[data-hy]").forEach(s=>s.innerHTML=hydrangea(+s.dataset.hy));
+
+/* ---------- dress code: ช่อไฮเดรนเยียเล็กในแต่ละสี ---------- */
+(function(){
+  const mix=(h,t,a)=>{const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)),d=[1,3,5].map(i=>parseInt(t.substr(i,2),16));return"#"+c.map((v,i)=>Math.round(v+(d[i]-v)*a).toString(16).padStart(2,"0")).join("")};
+  const cols=[["#b98a5e","น้ำตาล"],["#c6e3ea","ฟ้าอ่อน"],["#f3b9c8","ชมพู"],["#bfe4d5","เขียวมิ้นต์"]];
+  document.getElementById("dcs").innerHTML=cols.map(([c,n],ci)=>{
+    const R=rng(ci*31+7),shades=[mix(c,"#000000",.18),c,mix(c,"#ffffff",.3),mix(c,"#ffffff",.5)];
+    let o=`<path d="M0 0C10-6 26-6 34 0C26 6 10 6 0 0Z" fill="#9db386" transform="translate(0 6) rotate(150)"/><path d="M0 0C10-6 26-6 34 0C26 6 10 6 0 0Z" fill="#b3c79c" transform="translate(0 6) rotate(30)"/>`;
+    const pts=[];for(let i=0;i<13;i++){const a=R()*6.283,r=Math.sqrt(R())*15;pts.push([Math.cos(a)*r,Math.sin(a)*r*.9,6+R()*2.5])}
+    pts.sort((p,q)=>p[1]-q[1]).forEach(p=>{const f=shades[Math.floor(R()*shades.length)],st=mix(c,"#000000",.3);
+      o+=`<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) rotate(${(R()*90).toFixed(0)}) scale(${(p[2]/10).toFixed(2)})">`;
+      for(let k=0;k<4;k++)o+=`<path d="M0 0C-6-2-7-10-1-11C5-11 6-3 0 0Z" fill="${f}" stroke="${st}" stroke-width=".45" stroke-opacity=".5" transform="rotate(${k*90})"/>`;
+      o+=`<circle r="1.4" fill="${st}"/></g>`});
+    return `<span><svg viewBox="-38 -24 76 52" aria-hidden="true">${o}</svg>${n}</span>`}).join("");
+})();
+
+/* ---------- music ---------- */
+const Music=(function(){
+  /* เพลย์ลิสต์: เพลงแรกเล่นก่อน จบแล้วต่อเพลงถัดไปและวนกลับ */
+  const TR=[{src:"music/rak-tee-plod-pai.mp3",name:"รักที่ปลอดภัย",by:"หนูนา หนึ่งธิดา x Dome Jaruwat"},
+            {src:"music/a-thousand-years.mp3",name:"A Thousand Years",by:"Piano cover"}];
+  const au=new Audio();au.preload="auto";au.volume=.85;let on=false,idx=0,tt;
+  const $=id=>document.getElementById(id);
+  function load(i){idx=(i+TR.length)%TR.length;au.src=TR[idx].src}
+  function toast(){const t=$("np");t.querySelector("b").textContent=TR[idx].name;t.querySelector("small").textContent=TR[idx].by;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),3200)}
+  const ui=()=>{$("vinyl").classList.toggle("on",on);$("fab").classList.toggle("on",on);$("vinIc").textContent=on?"❚❚":"▶";$("fabIc").textContent=on?"❚❚":"▶"};
+  const play=()=>{const r=au.play();if(r&&r.then)r.then(()=>{on=true;ui();toast()}).catch(()=>{on=false;ui()});else{on=true;ui();toast()}};
+  const stop=()=>{au.pause();on=false;ui()};
+  const tog=()=>on?stop():play();
+  const next=()=>{const was=on||!au.paused;load(idx+1);if(was)play();else{ui();toast()}};
+  au.addEventListener("ended",()=>{load(idx+1);play()});
+  load(0);
+  $("vinyl").onclick=tog;$("fab").onclick=tog;$("fabNext").onclick=next;
+  return{play};
+})();
+
+/* ---------- intro: handwriting + typing + open ---------- */
+const intro=document.getElementById("intro"),cenv=document.getElementById("cenv"),board=document.getElementById("board");
+(function(){const t="CLICK TO OPEN ...",el=document.getElementById("cto");let i=0;setTimeout(function ty(){el.textContent=t.slice(0,++i);if(i<t.length)setTimeout(ty,85)},2900)})();
+let opened=false;
+function openEnv(){
+  if(opened)return;opened=true;Music.play();
+  const A=(el,kf,o)=>el.animate(kf,Object.assign({fill:"forwards"},o));
+  const flap=document.getElementById("flap"),seal=cenv.querySelector(".wseal");
+  // ช่อดอกไม้หล่นจากด้านบนจอมาวางที่มุมซอง แล้วเด้งเล็กน้อย
+  const D=900;
+  cenv.querySelectorAll(".hy").forEach((h,i)=>{const f=i?" scaleX(-1)":"",y=-(h.getBoundingClientRect().bottom+40);
+    A(h,[{opacity:1,transform:`translateY(${y}px) rotate(${i?14:-14}deg)`+f,easing:"cubic-bezier(.55,0,.9,.55)"},
+         {opacity:1,transform:"translateY(0) rotate(0)"+f,offset:.72,easing:"cubic-bezier(.2,.6,.4,1)"},
+         {opacity:1,transform:"translateY(-10px) rotate(0)"+f,offset:.86,easing:"cubic-bezier(.6,0,.8,.4)"},
+         {opacity:1,transform:"translateY(0) rotate(0)"+f}],{duration:820,delay:i*160})});
+  A(seal,[{transform:"translate(-50%,-50%) scale(1)",opacity:1},{transform:"translate(-50%,-50%) scale(.85)",opacity:1,offset:.25},{transform:"translate(-50%,-50%) scale(1.25)",opacity:0}],{duration:600,delay:D,easing:"ease-out"});
+  A(cenv.querySelector(".inv"),[{opacity:1},{opacity:0}],{duration:400,delay:D});
+  A(flap,[{transform:"rotateX(0)",zIndex:3},{transform:"rotateX(90deg)",zIndex:3,offset:.5},{transform:"rotateX(90.1deg)",zIndex:0,offset:.501},{transform:"rotateX(180deg)",zIndex:0}],{duration:1000,delay:D+300,easing:"cubic-bezier(.45,.05,.25,1)"});
+  A(cenv,[{transform:"translateY(0) scale(1)"},{transform:"translateY(-30vh) scale(.55)",opacity:0}],{duration:900,delay:D+1250,easing:"cubic-bezier(.5,0,.3,1)"});
+  setTimeout(()=>{try{history.replaceState(null,"","#invite")}catch(e){}route(true);window.scrollTo(0,0);intro.classList.add("gone");scatter()},D+1550);
+}
+cenv.addEventListener("click",openEnv);cenv.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openEnv()}});
+
+/* ---------- stickers fly out of the envelope ---------- */
+function scatter(){
+  const items=[...board.querySelectorAll(".stk,.hyd")],b=board.getBoundingClientRect(),cx=b.width/2,cy=b.width*.18;
+  board.classList.remove("pre");
+  items.forEach((el,i)=>{
+    const r=el.getBoundingClientRect(),dx=cx-(r.left-b.left+r.width/2),dy=cy-(r.top-b.top+r.height/2),base=getComputedStyle(el).transform;const end=base==="none"?"":base;
+    if(el.classList.contains("oenv")){el.animate([{opacity:0,transform:"translateY(-30px)"},{opacity:1,transform:"none"}],{duration:600,easing:"ease-out",fill:"backwards"});return}
+    el.animate([{opacity:0,transform:`translate(${dx}px,${dy}px) scale(.25) rotate(${(i%2?1:-1)*20}deg)`},{opacity:1,offset:.25},{transform:`translate(0,0) scale(1.04) ${end}`,offset:.8},{opacity:1,transform:end||"none"}],
+      {duration:1100,delay:250+i*110,easing:"cubic-bezier(.2,.8,.25,1)",fill:"backwards"});
+  });
+  document.getElementById("fab").classList.add("show");
+}
+
+/* ---------- views (hash routing) ---------- */
+function route(first){
+  const v=(location.hash||"#invite").slice(1),known=["invite","rsvp","details","story"],name=known.includes(v)?v:"invite";
+  document.querySelectorAll(".view").forEach(s=>s.hidden=s.id!=="v-"+name);
+  const root=document.getElementById("v-"+name);
+  if(name==="invite"){if(!first&&intro.classList.contains("gone")){window.scrollTo(0,0);scatter()}}
+  else{window.scrollTo(0,0);blurIn(root);reveal(root)}
+}
+/* ---------- scroll reveal: blocks fade up, headings sharpen letter by letter ---------- */
+const RV=".evt .sprig,.evh,.evd,.evt .sched li,.ghead,.frame,.ctr,.dots span,.faq>*,.reg>svg,.reg>p,.lead,.fl,.send,.pg,.tl article,.note,.foot>*";
+const TX=".evh,.ghead,.frame h3,.foot h3,.lead h2,.dhead h1";
+let io=null;
+function splitText(el){if(el.dataset.split)return;el.dataset.split=1;
+  const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();[...c.textContent].forEach(ch=>{const sp=document.createElement("span");sp.className="ch";sp.textContent=ch;sp.style.setProperty("--cd",(Math.random()*.9).toFixed(2)+"s");f.appendChild(sp)});c.replaceWith(f)}else if(c.nodeType===1)walk(c)})};walk(el)}
+function reveal(root){
+  if(io)io.disconnect();
+  io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+  root.querySelectorAll(TX).forEach(el=>{splitText(el);el.classList.add("tx");el.classList.remove("in")});
+  const els=root.querySelectorAll(RV);
+  els.forEach(el=>{el.classList.add("rv");el.classList.remove("in");const sib=[...el.parentNode.children].filter(x=>x.matches(RV)).indexOf(el);el.style.setProperty("--rd",Math.min(sib,6)*70+"ms")});
+  requestAnimationFrame(()=>root.querySelectorAll(".rv,.tx").forEach(el=>io.observe(el)));
+}
+function blurIn(root){root.querySelectorAll(".bl").forEach(el=>{if(el.dataset.done)return;el.dataset.done=1;const t=el.textContent;el.textContent="";[...t].forEach(ch=>{const s=document.createElement("span");s.textContent=ch;s.style.animationDelay=(Math.random()*1.1).toFixed(2)+"s";el.appendChild(s)})})}
+addEventListener("hashchange",()=>{const v=document.getElementById("veil");v.classList.add("on");setTimeout(()=>{route();if((location.hash||"#invite")==="#invite")window.scrollTo(0,0);requestAnimationFrame(()=>v.classList.remove("on"))},350)});
+if(location.hash&&location.hash!=="#invite"){intro.classList.add("gone");board.classList.remove("pre");document.getElementById("fab").classList.add("show")}
+route();
+
+/* ---------- ดอกไฮเดรนเยียเล็กปลิวตามลมทุกหน้า ---------- */
+(function(){
+  const c=document.getElementById("petals"),x=c.getContext("2d"),slow=matchMedia("(prefers-reduced-motion:reduce)").matches,k=slow?.6:1;
+  const DPR=Math.min(devicePixelRatio||1,2);let W=0,H=0;
+  function size(){W=innerWidth;H=innerHeight;c.width=W*DPR;c.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0)}size();addEventListener("resize",size);
+  const tints=[["#8eaad6","#5a7bb0"],["#b3c8ea","#7593c2"],["#e4ecf8","#94abd0"],["#ffffff","#a3b6d4"],["#a7bfe4","#6a8abd"],["#f6f8fc","#8aa2c8"]];
+  function sprite(t,blur,petals){const S=96,o=document.createElement("canvas");o.width=o.height=S;const g=o.getContext("2d");if(blur)g.filter="blur("+blur+"px)";g.translate(S/2,S/2);
+    const n=petals;for(let i=0;i<n;i++){g.save();g.rotate(i*Math.PI*2/n+(n===1?0:.2));
+      const gr=g.createLinearGradient(0,0,0,-34);gr.addColorStop(0,t[1]);gr.addColorStop(.5,t[0]);gr.addColorStop(1,t[0]);g.fillStyle=gr;
+      g.beginPath();g.moveTo(0,0);g.bezierCurveTo(-22,-6,-24,-34,-4,-38);g.bezierCurveTo(14,-38,22,-10,0,0);g.fill();
+      g.strokeStyle="rgba(70,95,145,.5)";g.lineWidth=1;g.stroke();g.restore()}
+    if(n>1){g.fillStyle=t[1];g.beginPath();g.arc(0,0,4,0,7);g.fill()}return o}
+  const SP=[];tints.forEach(t=>{SP.push({sharp:sprite(t,0,4),soft:sprite(t,2.4,4)});SP.push({sharp:sprite(t,0,1),soft:sprite(t,2.4,1)})});
+  const N=Math.round((innerWidth<600?40:60)*k),P=[];
+  function make(init){const z=.45+Math.random()*.9;return{x:Math.random()*(W+120)-60,y:init?Math.random()*H:-40-Math.random()*H*.4,z,
+    s:(32+Math.random()*30)*z,vy:(.4+Math.random()*.65)*z*k,ph:Math.random()*6.28,pv:.012+Math.random()*.02,amp:.5+Math.random()*1.1,
+    a:Math.random()*6.28,va:(Math.random()-.5)*.04*k,f:Math.random()*6.28,vf:.02+Math.random()*.035,al:.7+Math.random()*.3,
+    t:SP[Math.floor(Math.random()*SP.length)],soft:z>1.05}}
+  for(let i=0;i<N;i++)P.push(make(true));
+  const t0=performance.now();
+  (function loop(now){const t=(now-t0)/1000,wind=(Math.sin(t*.35)*.7+Math.sin(t*.9+1.3)*.35+Math.max(0,Math.sin(t*.13))*Math.max(0,Math.sin(t*1.7))*1.6)*k;
+    x.clearRect(0,0,W,H);
+    for(const p of P){p.ph+=p.pv;p.a+=p.va+wind*.004;p.f+=p.vf;p.x+=(wind*1.4+Math.sin(p.ph)*p.amp)*p.z;p.y+=p.vy+Math.max(0,-Math.sin(p.f))*.12*p.z;
+      if(p.y>H+50||p.x>W+120||p.x<-200){Object.assign(p,make(false));p.x=Math.random()*(W+200)-100}
+      const fl=Math.cos(p.f);x.save();x.translate(p.x,p.y);x.rotate(p.a);x.scale(.35+Math.abs(fl)*.65,1);x.globalAlpha=p.al*(.78+.22*Math.abs(fl));
+      x.drawImage(p.soft?p.t.soft:p.t.sharp,-p.s/2,-p.s/2,p.s,p.s);x.restore()}
+    requestAnimationFrame(loop)})(t0);
+})();
+
+/* ---------- countdown ---------- */
+(function(){const T=new Date(CFG.when).getTime();function t(){const d=Math.max(0,T-Date.now())/1000;
+  document.getElementById("cdD").textContent=Math.floor(d/86400);document.getElementById("cdH").textContent=Math.floor(d%86400/3600);document.getElementById("cdM").textContent=Math.floor(d%3600/60)}t();setInterval(t,30000)})();
+
+/* ---------- RSVP ---------- */
+const form=document.getElementById("form"),att=()=>form.querySelector("input[name=att]:checked").value;
+form.addEventListener("change",()=>{const y=att()==="yes";["gWrap","dWrap"].forEach(i=>document.getElementById(i).hidden=!y)});
+let dbp=null;try{dbp=window.claude&&claude.use?claude.use("db"):null}catch(e){}
+form.addEventListener("submit",async e=>{
+  e.preventDefault();const err=document.getElementById("err");err.textContent="";
+  const name=document.getElementById("fName").value.trim();if(!name){err.textContent="กรุณากรอกชื่อของคุณ";document.getElementById("fName").focus();return}
+  const yes=att()==="yes",rec={name,attending:yes,guests:yes?form.querySelector("input[name=g]:checked").value:"0",diet:yes?document.getElementById("fDiet").value.trim():"",
+    song:document.getElementById("fSong").value.trim(),message:document.getElementById("fMsg").value.trim(),at:new Date().toISOString()};
+  const btn=document.getElementById("sub");btn.disabled=true;btn.textContent="กำลังส่ง...";let saved=false;
+  try{const db=dbp?await Promise.race([dbp,new Promise(r=>setTimeout(()=>r(null),8000))]):null;const um=window.claude&&claude.use?await claude.use("user"):null;const uid=um?await um.id():null;
+    if(db&&uid){await db.doc("rsvps/"+uid).set(rec);saved=true}}catch(x){}
+  try{const k="wedding2-rsvp",a=JSON.parse(localStorage.getItem(k)||"[]");a.push(rec);localStorage.setItem(k,JSON.stringify(a))}catch(x){}
+  form.hidden=true;document.getElementById("thanks").hidden=false;
+  document.getElementById("thanksTxt").textContent=(yes?"เราดีใจมากที่คุณจะมาร่วมงาน แล้วพบกันนะ":"เสียดายที่คุณมาไม่ได้ ขอบคุณสำหรับน้ำใจ")+(saved?"":" (ระบบบันทึกคำตอบไว้ในเครื่องนี้เท่านั้น กรุณาแจ้งเจ้าภาพอีกทางด้วยนะ)");
+});
+</script>
+</body>
+</html>
