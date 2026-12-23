@@ -37,7 +37,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <symbol id="seal" viewBox="-50 -50 100 100">
       <g filter="url(#rough)"><circle r="44" fill="url(#wax)"/></g>
       <circle r="31" fill="#3e2a28"/><circle r="31" fill="none" stroke="#7d5f55" stroke-width="1.4"/>
-      <text y="10" text-anchor="middle" font-family="Pinyon Script,cursive" font-size="28" fill="#a3857a" class="sealtxt">P&amp;A</text>
+      <text y="10" text-anchor="middle" font-family="Pinyon Script,cursive" font-size="28" fill="#a3857a" class="sealtxt" data-c="initials">P&amp;A</text>
       <ellipse cx="-14" cy="-22" rx="14" ry="6" fill="#fff" opacity=".12" transform="rotate(-30 -14 -22)"/>
     </symbol>
   </defs>
@@ -208,8 +208,8 @@ a.stk:hover,button.stk:hover,a.stk:hover .tassel{animation-play-state:paused}
     </button>
 
     <div class="stk date" aria-label="วันงาน">
-      <span class="d">11</span><span class="m">December</span><span class="y">2027</span>
-      <small>at 7:00 am<br><span data-f="venue">Amore Wedding Hall</span><br>Bangkok</small>
+      <span class="d" data-c="day">11</span><span class="m" data-c="month">December</span><span class="y" data-c="year">2027</span>
+      <small>at <span data-c="timeEn">7:00 am</span><br><span data-f="venue">Amore Wedding Hall</span><br><span data-c="areaEn">Bangkok</span></small>
     </div>
 
     <svg class="hyd" style="left:-6cqw;top:70cqw" viewBox="0 0 200 200" aria-hidden="true" data-hy="11"></svg>
@@ -239,8 +239,8 @@ a.stk:hover,button.stk:hover,a.stk:hover .tassel{animation-play-state:paused}
           <circle cx="96" cy="56" r="5"/><circle cx="104" cy="48" r="4"/><circle cx="38" cy="136" r="5"/>
         </g>
         <path d="M30 150L110 40" stroke="#3d2c29" stroke-width="1.2"/>
-        <text x="50" y="92" text-anchor="middle" font-family="Bodoni Moda,serif" font-size="46" fill="#2d2523">P</text>
-        <text x="92" y="146" text-anchor="middle" font-family="Bodoni Moda,serif" font-size="46" fill="#2d2523">A</text>
+        <text x="50" y="92" text-anchor="middle" font-family="Bodoni Moda,serif" font-size="46" fill="#2d2523" data-c="initB">P</text>
+        <text x="92" y="146" text-anchor="middle" font-family="Bodoni Moda,serif" font-size="46" fill="#2d2523" data-c="initG">A</text>
       </svg>
     </div>
 
@@ -333,9 +333,9 @@ input:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 
 .back{display:inline-block;margin-top:14px;font-family:var(--didone);font-size:.9rem;letter-spacing:.12em;color:#efe6df;text-decoration:underline;text-underline-offset:5px}
 </style>
 <section id="v-rsvp" class="view sub" hidden>
-  <header class="band"><h1 class="bl" data-blur="names">PEMIKAR &amp; ARRAM</h1><p class="dt bl">11TH <i>December</i> 2027</p><p class="vn bl"><span data-f="venue">Amore Wedding Hall</span>, Bangkok</p></header>
+  <header class="band"><h1 class="bl" data-c="namesCaps">PEMIKAR &amp; ARRAM</h1><p class="dt bl" data-c="dateLongPlain">11TH December 2027</p><p class="vn bl" data-c="venueLine">Amore Wedding Hall, Bangkok</p></header>
   <div class="wrapc">
-    <div class="lead"><h2>We're getting married!</h2><p>เราจะดีใจมากถ้าคุณและคนที่คุณรักมาร่วมเป็นส่วนหนึ่งในวันพิเศษของเรา<br>กรุณาตอบรับภายใน <b>11 พฤศจิกายน 2570</b> เพื่อให้เราเตรียมทุกอย่างได้ดีที่สุด<br>แล้วพบกันนะ!</p></div>
+    <div class="lead"><h2>We're getting married!</h2><p>เราจะดีใจมากถ้าคุณและคนที่คุณรักมาร่วมเป็นส่วนหนึ่งในวันพิเศษของเรา<br>กรุณาตอบรับภายใน <b data-c="rsvpBy">11 พฤศจิกายน 2570</b> เพื่อให้เราเตรียมทุกอย่างได้ดีที่สุด<br>แล้วพบกันนะ!</p></div>
     <form id="form" novalidate>
       <div class="fl"><label for="fName">ชื่อของคุณ / Your name</label><input id="fName" type="text" autocomplete="name"></div>
       <fieldset class="fl"><legend>คุณจะมาร่วมงานไหม? / Are you coming?</legend>
@@ -350,7 +350,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 
     </form>
     <div class="thanks" id="thanks" hidden role="status"><h3>Thank you</h3><p id="thanksTxt"></p></div>
   </div>
-  <footer class="foot"><p class="dt">11TH <i>December</i> 2027</p><h3>PEMIKAR &amp; ARRAM</h3><a class="back" href="#invite">BACK TO INVITATION</a></footer>
+  <footer class="foot"><p class="dt" data-date="long">11TH <i>December</i> 2027</p><h3 data-c="namesCaps">PEMIKAR &amp; ARRAM</h3><a class="back" href="#invite">BACK TO INVITATION</a></footer>
 </section>
 
 <!-- ===== 04 DETAILS ===== -->
@@ -411,21 +411,15 @@ input:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 
   <div class="wrapc">
     <section class="evt">
       <svg class="sprig" viewBox="0 0 120 90" aria-hidden="true" fill="none" stroke="#2d2523" stroke-width="1" stroke-linecap="round"><path d="M60 88C58 66 56 46 50 26M60 88C64 70 72 54 84 40M60 88C60 70 62 52 66 34"/><path d="M50 26c-8-4-12-12-8-18 6 2 10 10 8 18zM50 26c6-6 14-6 18-2-6 4-12 4-18 2z"/><circle cx="66" cy="30" r="6"/><circle cx="66" cy="30" r="2.5"/><path d="M84 40c2-8 10-12 16-10-2 8-10 12-16 10z"/><path d="M56 60c-10-2-16 2-18 8 8 2 14 0 18-8zM64 58c8-6 16-4 20 0-6 4-14 4-20 0z"/><circle cx="40" cy="44" r="4"/><path d="M44 46L54 56"/></svg>
-      <h2 class="evh">THE DAY'S EVENTS</h2><p class="evd">11 DECEMBER 2027</p>
-      <ul class="sched">
-        <li><time>07:00</time><span>แขกลงทะเบียน<small>รับของที่ระลึกหน้างาน</small></span></li>
-        <li><time>07:30</time><span>พิธีสงฆ์และนิมนต์พระ</span></li>
-        <li><time>08:00</time><span>พิธีสู่ขอ</span></li>
-        <li><time>10:00</time><span>พิธีหลั่งน้ำพระพุทธมนต์และพิธีรับไหว้</span></li>
-        <li><time>11:00<br>– 14:00</time><span>งานเลี้ยงฉลองมงคลสมรส<small>ถ่ายภาพหมู่กับแขก</small></span></li>
-      </ul>
+      <h2 class="evh">THE DAY'S EVENTS</h2><p class="evd" data-c="dateCaps">11 DECEMBER 2027</p>
+      <ul class="sched" id="sched"></ul>
     </section>
 
     <h2 class="ghead"><i>G</i>UEST INFO</h2>
     <article class="frame">
       <svg class="ill" viewBox="0 0 110 110" aria-hidden="true" fill="none" stroke="#2d2523" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 92H92"/><path d="M26 92V50H84V92"/><path d="M20 50L55 24L90 50"/><path d="M47 92V68A8 8 0 0 1 63 68V92"/><path d="M33 60h8v10h-8zM69 60h8v10h-8z"/><path d="M55 14v10M50 18h10" stroke-width="1"/><path d="M30 92c-2-6 2-10 6-8M80 92c2-6-2-10-6-8" stroke-width=".8"/></svg>
       <h3>The Venue</h3>
-      <p><b data-f="venue">Amore Wedding Hall</b><br>กรุงเทพมหานคร</p>
+      <p><b data-f="venue">Amore Wedding Hall</b><br><span data-c="areaTh">กรุงเทพมหานคร</span></p>
       <a class="mapcard" id="mapLink" href="https://maps.app.goo.gl/YMicJJ7Zc9MUKCJr5" target="_blank" rel="noopener" aria-label="เปิดแผนที่ Amore Wedding Hall ใน Google Maps">
         <svg viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="#e9edf1"/><path d="M0 110C80 90 140 140 300 100V150H0Z" fill="#c9d8e8"/><g stroke="#fff" stroke-width="7" fill="none"><path d="M-5 50L305 70"/><path d="M90-5L130 155"/><path d="M220-5L200 155"/></g><g stroke="#d6dde4" stroke-width="2"><path d="M-5 20L305 30M40-5L60 155M260-5L280 155M-5 90L180 80"/></g><g transform="translate(165 62)"><path d="M0 0C-10-13-13-20-13-25A13 13 0 1 1 13-25C13-20 10-13 0 0Z" fill="#3d2c29"/><circle cy="-25" r="5" fill="#fff"/></g></svg>
         <span>CLICK TO OPEN THE MAP</span>
@@ -434,29 +428,23 @@ input:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 
     <article class="frame">
       <svg class="ill" viewBox="0 0 110 110" aria-hidden="true" fill="none" stroke="#2d2523" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 74h82v12H14z"/><path d="M24 74l8-26h46l8 26"/><path d="M38 48l4-12h26l4 12"/><circle cx="32" cy="88" r="7"/><circle cx="78" cy="88" r="7"/><path d="M48 60h14"/></svg>
       <h3>Parking</h3>
-      <p>จะแจ้งรายละเอียดเพิ่มเติม</p>
+      <p class="pl" data-c="parking">จะแจ้งรายละเอียดเพิ่มเติม</p>
     </article>
 
     <h2 class="ghead"><i>D</i>ress <i>C</i>ode</h2>
-    <p class="ctr">แต่งกายสุภาพ ในโทนสีต่อไปนี้</p>
+    <p class="ctr pl" data-c="dressText">แต่งกายสุภาพ ในโทนสีต่อไปนี้</p>
     <div class="dots" id="dcs"></div>
 
     <h2 class="ghead"><i>F</i>AQS</h2>
-    <div class="faq">
-      <h4>WHAT IS THE DEADLINE FOR RSVP?</h4><p>กรุณาตอบรับภายใน 11 พฤศจิกายน 2570 เพื่อให้เราเตรียมงานได้ดีที่สุด</p>
-      <a class="pill" href="#rsvp">RSVP HERE</a>
-      <h4>WHAT IF I HAVE DIETARY RESTRICTIONS?</h4><p>แจ้งข้อจำกัดด้านอาหารได้ในฟอร์มตอบรับ เราอยากให้ทุกคนอิ่มอร่อยไปด้วยกัน</p>
-      <h4>CAN I BRING MY KIDS?</h4><p>เด็ก ๆ มาร่วมงานได้ กรุณานับรวมในจำนวนผู้ร่วมงานตอนตอบรับ</p>
-      <h4>CAN WE TAKE PHOTOS?</h4><p>ถ่ายรูปได้ตามสบาย ยกเว้นช่วงพิธีสงฆ์ ขอให้ช่างภาพของงานเก็บภาพแทน</p>
-    </div>
+    <div class="faq" id="faq"></div>
 
     <section class="reg">
       <svg viewBox="0 0 80 60" aria-hidden="true" fill="none" stroke="#2d2523" stroke-width="1.3"><circle cx="31" cy="38" r="15"/><circle cx="49" cy="38" r="15"/><path d="M24 20l7-8 7 8-7 6z"/><path d="M27 15h8" stroke-width=".8"/></svg>
       <h2 class="ghead" style="margin-top:6px"><i>R</i>EGISTRY</h2>
-      <p>การมาร่วมงานของคุณคือของขวัญที่มีค่าที่สุดสำหรับเรา<br>หากต้องการร่วมอวยพรเพิ่มเติม รายละเอียดจะแจ้งให้ทราบภายหลัง</p>
+      <p class="pl" data-c="registry"></p>
     </section>
   </div>
-  <footer class="foot"><p class="dt">11TH <i>December</i> 2027</p><h3>PEMIKAR &amp; ARRAM</h3><a class="back" href="#invite">BACK TO INVITATION</a></footer>
+  <footer class="foot"><p class="dt" data-date="long">11TH <i>December</i> 2027</p><h3 data-c="namesCaps">PEMIKAR &amp; ARRAM</h3><a class="back" href="#invite">BACK TO INVITATION</a></footer>
 </section>
 
 <!-- ===== 05 STORY ===== -->
@@ -473,10 +461,11 @@ input:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 
 .tl small{font-family:var(--didone);color:var(--navy);letter-spacing:.1em}
 .tl h3{font-weight:500;font-size:1.1rem}
 .tl p{color:var(--muted)}
+.pl{white-space:pre-line}
 .note{font-size:.78rem;color:var(--muted);text-align:center;margin-top:18px}
 </style>
 <section id="v-story" class="view sub" hidden>
-  <header class="dhead"><h1>Our Love<b>STORY</b></h1><p>การเดินทางของช่วงเวลาเล็ก ๆ ที่พาเรามาถึงวันนี้</p></header>
+  <header class="dhead"><h1>Our Love<b>STORY</b></h1><p class="pl" data-c="storyIntro">การเดินทางของช่วงเวลาเล็ก ๆ ที่พาเรามาถึงวันนี้</p></header>
   <div class="wrapc">
     <div class="pgrid">
       <figure class="pg"><span class="ph slot" data-k="s1"><span>📷 รูปที่ 1<br>1200×1500 px</span></span><p>First met</p></figure>
@@ -484,14 +473,9 @@ input:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 
       <figure class="pg"><span class="ph slot" data-k="s3"><span>📷 รูปที่ 3<br>1200×1500 px</span></span><p>Adventures</p></figure>
       <figure class="pg"><span class="ph slot" data-k="s4"><span>📷 รูปที่ 4<br>1200×1500 px</span></span><p>The proposal</p></figure>
     </div>
-    <div class="tl">
-      <article><small>2019</small><h3>วันแรกที่พบกัน</h3><p>พบกันครั้งแรก บทสนทนาสั้น ๆ ที่ยาวนานกว่าที่คิด</p></article>
-      <article><small>2022</small><h3>ตกลงใช้ชีวิตไปด้วยกัน</h3><p>เริ่มต้นบ้านหลังเล็ก ๆ ที่เต็มไปด้วยเสียงหัวเราะ</p></article>
-      <article><small>2025</small><h3>คำขอที่รอคอย</h3><p>คำว่า “ตกลง” ที่เปลี่ยนทุกอย่าง</p></article>
-    </div>
-    <p class="note">ปีและข้อความในเรื่องราวเป็นตัวอย่าง แก้เป็นของจริงได้</p>
+    <div class="tl" id="timeline"></div>
   </div>
-  <footer class="foot"><p class="dt">11TH <i>December</i> 2027</p><h3>PEMIKAR &amp; ARRAM</h3><a class="back" href="#invite">BACK TO INVITATION</a></footer>
+  <footer class="foot"><p class="dt" data-date="long">11TH <i>December</i> 2027</p><h3 data-c="namesCaps">PEMIKAR &amp; ARRAM</h3><a class="back" href="#invite">BACK TO INVITATION</a></footer>
 </section>
 
 <script>
@@ -501,8 +485,66 @@ const CFG={
   /* ใส่ path รูปเมื่อพร้อม: polaroid 1080x1200 px, s1-s4 1200x1500 px (JPG/WebP ไม่เกิน 500 KB) */
   photos:{polaroid:"",s1:"",s2:"",s3:"",s4:""}
 };
-document.querySelectorAll("[data-f]").forEach(e=>{const v=CFG[e.dataset.f];if(v)e.textContent=v});
-document.getElementById("mapLink").href=CFG.mapUrl;
+
+/* ---------- เนื้อหา: แก้ได้จากหน้า /manage-admin (แท็บเนื้อหา) ---------- */
+const DEFAULT_CONTENT={
+  bride:"Pemikar",groom:"Arram",
+  when:"2027-12-11T07:00:00+07:00",
+  venue:"Amore Wedding Hall",areaEn:"Bangkok",areaTh:"กรุงเทพมหานคร",
+  mapUrl:"https://maps.app.goo.gl/YMicJJ7Zc9MUKCJr5",
+  rsvpBy:"11 พฤศจิกายน 2570",
+  schedule:[
+    {time:"07:00",title:"แขกลงทะเบียน",note:"รับของที่ระลึกหน้างาน"},
+    {time:"07:30",title:"พิธีสงฆ์และนิมนต์พระ",note:""},
+    {time:"08:00",title:"พิธีสู่ขอ",note:""},
+    {time:"10:00",title:"พิธีหลั่งน้ำพระพุทธมนต์และพิธีรับไหว้",note:""},
+    {time:"11:00 – 14:00",title:"งานเลี้ยงฉลองมงคลสมรส",note:"ถ่ายภาพหมู่กับแขก"}],
+  parking:"จะแจ้งรายละเอียดเพิ่มเติม",
+  dressText:"แต่งกายสุภาพ ในโทนสีต่อไปนี้",
+  dressColors:[{hex:"#b98a5e",name:"น้ำตาล"},{hex:"#c6e3ea",name:"ฟ้าอ่อน"},{hex:"#f3b9c8",name:"ชมพู"},{hex:"#bfe4d5",name:"เขียวมิ้นต์"}],
+  faq:[
+    {q:"What is the deadline for RSVP?",a:"กรุณาตอบรับภายใน 11 พฤศจิกายน 2570 เพื่อให้เราเตรียมงานได้ดีที่สุด"},
+    {q:"What if I have dietary restrictions?",a:"แจ้งข้อจำกัดด้านอาหารได้ในฟอร์มตอบรับ เราอยากให้ทุกคนอิ่มอร่อยไปด้วยกัน"},
+    {q:"Can I bring my kids?",a:"เด็ก ๆ มาร่วมงานได้ กรุณานับรวมในจำนวนผู้ร่วมงานตอนตอบรับ"},
+    {q:"Can we take photos?",a:"ถ่ายรูปได้ตามสบาย ยกเว้นช่วงพิธีสงฆ์ ขอให้ช่างภาพของงานเก็บภาพแทน"}],
+  registry:"การมาร่วมงานของคุณคือของขวัญที่มีค่าที่สุดสำหรับเรา\nหากต้องการร่วมอวยพรเพิ่มเติม รายละเอียดจะแจ้งให้ทราบภายหลัง",
+  storyIntro:"การเดินทางของช่วงเวลาเล็ก ๆ ที่พาเรามาถึงวันนี้",
+  timeline:[
+    {year:"2019",title:"วันแรกที่พบกัน",text:"พบกันครั้งแรก บทสนทนาสั้น ๆ ที่ยาวนานกว่าที่คิด"},
+    {year:"2022",title:"ตกลงใช้ชีวิตไปด้วยกัน",text:"เริ่มต้นบ้านหลังเล็ก ๆ ที่เต็มไปด้วยเสียงหัวเราะ"},
+    {year:"2025",title:"คำขอที่รอคอย",text:"คำว่า “ตกลง” ที่เปลี่ยนทุกอย่าง"}]
+};
+let CONTENT=DEFAULT_CONTENT;
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+function ordinal(n){const s=["TH","ST","ND","RD"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+/* ใส่ข้อความให้องค์ประกอบที่ถูกแตกตัวอักษรไว้ทำแอนิเมชันแล้ว (blur / reveal) */
+function setText(e,t){
+  if(e.textContent===t&&!e.dataset.split&&!e.dataset.done)return;
+  const split=e.dataset.split,blur=e.dataset.done;e.textContent=t;
+  if(split){delete e.dataset.split;splitText(e)}
+  if(blur){delete e.dataset.done;blurIn(e.parentNode)}
+}
+function renderContent(c){
+  CONTENT=c=Object.assign({},DEFAULT_CONTENT,c);
+  const d=new Date(c.when),bkk=new Date(d.getTime()+7*3600e3); // แสดงเวลาตามเวลาไทย
+  const day=bkk.getUTCDate(),mon=MONTHS[bkk.getUTCMonth()],yr=bkk.getUTCFullYear(),hh=bkk.getUTCHours(),mm=bkk.getUTCMinutes();
+  const time=((hh%12)||12)+":"+String(mm).padStart(2,"0")+" "+(hh<12?"am":"pm");
+  const B=c.bride||"",G=c.groom||"",ini=(B[0]||"")+"&"+(G[0]||"");
+  const V={bride:B,groom:G,short:B+" & "+G,namesCaps:(B+" & "+G).toUpperCase(),initials:ini,initB:B[0]||"",initG:G[0]||"",
+    day:String(day),month:mon,year:String(yr),timeEn:time,dateLongPlain:ordinal(day)+" "+mon+" "+yr,dateCaps:(day+" "+mon+" "+yr).toUpperCase(),
+    venue:c.venue,areaEn:c.areaEn,areaTh:c.areaTh,venueLine:c.venue+(c.areaEn?", "+c.areaEn:""),rsvpBy:c.rsvpBy,
+    parking:c.parking,dressText:c.dressText,registry:c.registry,storyIntro:c.storyIntro};
+  document.querySelectorAll("[data-f]").forEach(e=>{const v=V[e.dataset.f];if(v!=null)setText(e,v)});
+  document.querySelectorAll("[data-c]").forEach(e=>{const v=V[e.dataset.c];if(v!=null)setText(e,v)});
+  document.querySelectorAll('[data-date="long"]').forEach(e=>e.replaceChildren(ordinal(day)+" ",el("i",null,mon)," "+yr));
+  const map=/^https:\/\//.test(c.mapUrl)?c.mapUrl:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(c.venue);
+  document.getElementById("mapLink").href=map;
+  const sc=document.getElementById("sched");sc.replaceChildren(...(c.schedule||[]).map(r=>{const li=el("li"),sp=el("span",null,r.title||"");li.append(el("time",null,r.time||""),sp);if(r.note)sp.append(el("small",null,r.note));return li}));
+  const fq=document.getElementById("faq");fq.replaceChildren();(c.faq||[]).forEach((r,i)=>{fq.append(el("h4",null,(r.q||"").toUpperCase()),el("p","pl",r.a||""));if(i===0){const a=el("a","pill","RSVP HERE");a.href="#rsvp";fq.append(a)}});
+  const tl=document.getElementById("timeline");tl.replaceChildren(...(c.timeline||[]).map(r=>{const a=el("article");a.append(el("small",null,r.year||""),el("h3",null,r.title||""),el("p","pl",r.text||""));return a}));
+  renderDress(c.dressColors||[]);
+}
 /* รูปภาพ: แก้ได้จากหน้า /manage-admin */
 function applyPhotos(ph,cap){
   document.querySelectorAll(".slot[data-k]").forEach(el=>{const u=ph[el.dataset.k];const old=el.querySelector("img");
@@ -513,6 +555,9 @@ function applyPhotos(ph,cap){
 }
 applyPhotos(CFG.photos);
 /* ลำดับ: /api/photos (Vercel Blob ที่แก้จาก /manage-admin) → photos.json ในโปรเจค */
+renderContent(DEFAULT_CONTENT);
+const getC=u=>fetch(u,{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).then(j=>j&&j.content?j.content:Promise.reject());
+getC("api/content").catch(()=>getC("content.json?v="+Date.now())).then(renderContent).catch(()=>{});
 const getJSON=u=>fetch(u,{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).then(j=>j&&j.photos?j:Promise.reject());
 getJSON("api/photos").catch(()=>getJSON("photos.json?v="+Date.now())).then(j=>applyPhotos(Object.assign({},CFG.photos,j.photos),j.captions)).catch(()=>{});
 
@@ -537,10 +582,10 @@ function hydrangea(seed){
 document.querySelectorAll("[data-hy]").forEach(s=>s.innerHTML=hydrangea(+s.dataset.hy));
 
 /* ---------- dress code: ช่อไฮเดรนเยียเล็กในแต่ละสี ---------- */
-(function(){
+function renderDress(list){
   const mix=(h,t,a)=>{const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)),d=[1,3,5].map(i=>parseInt(t.substr(i,2),16));return"#"+c.map((v,i)=>Math.round(v+(d[i]-v)*a).toString(16).padStart(2,"0")).join("")};
-  const cols=[["#b98a5e","น้ำตาล"],["#c6e3ea","ฟ้าอ่อน"],["#f3b9c8","ชมพู"],["#bfe4d5","เขียวมิ้นต์"]];
-  document.getElementById("dcs").innerHTML=cols.map(([c,n],ci)=>{
+  const cols=list.filter(x=>/^#[0-9a-f]{6}$/i.test(x.hex)).map(x=>[x.hex,x.name]);
+  const box=document.getElementById("dcs");box.replaceChildren();cols.forEach(([c,n],ci)=>{
     const R=rng(ci*31+7),shades=[mix(c,"#000000",.18),c,mix(c,"#ffffff",.3),mix(c,"#ffffff",.5)];
     let o=`<path d="M0 0C10-6 26-6 34 0C26 6 10 6 0 0Z" fill="#9db386" transform="translate(0 6) rotate(150)"/><path d="M0 0C10-6 26-6 34 0C26 6 10 6 0 0Z" fill="#b3c79c" transform="translate(0 6) rotate(30)"/>`;
     const pts=[];for(let i=0;i<13;i++){const a=R()*6.283,r=Math.sqrt(R())*15;pts.push([Math.cos(a)*r,Math.sin(a)*r*.9,6+R()*2.5])}
@@ -548,8 +593,8 @@ document.querySelectorAll("[data-hy]").forEach(s=>s.innerHTML=hydrangea(+s.datas
       o+=`<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) rotate(${(R()*90).toFixed(0)}) scale(${(p[2]/10).toFixed(2)})">`;
       for(let k=0;k<4;k++)o+=`<path d="M0 0C-6-2-7-10-1-11C5-11 6-3 0 0Z" fill="${f}" stroke="${st}" stroke-width=".45" stroke-opacity=".5" transform="rotate(${k*90})"/>`;
       o+=`<circle r="1.4" fill="${st}"/></g>`});
-    return `<span><svg viewBox="-38 -24 76 52" aria-hidden="true">${o}</svg>${n}</span>`}).join("");
-})();
+    const sp=document.createElement("span");sp.innerHTML=`<svg viewBox="-38 -24 76 52" aria-hidden="true">${o}</svg>`;sp.append(n||"");box.appendChild(sp)});
+}
 
 /* ---------- music ---------- */
 const Music=(function(){
@@ -666,7 +711,7 @@ route();
 })();
 
 /* ---------- countdown ---------- */
-(function(){const T=new Date(CFG.when).getTime();function t(){const d=Math.max(0,T-Date.now())/1000;
+(function(){function t(){const d=Math.max(0,new Date(CONTENT.when).getTime()-Date.now())/1000;
   document.getElementById("cdD").textContent=Math.floor(d/86400);document.getElementById("cdH").textContent=Math.floor(d%86400/3600);document.getElementById("cdM").textContent=Math.floor(d%3600/60)}t();setInterval(t,30000)})();
 
 /* ---------- RSVP ---------- */

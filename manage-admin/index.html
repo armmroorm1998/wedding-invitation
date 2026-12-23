@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>จัดการรูป · Pemikar & Arram</title>
+<title>จัดการการ์ดเชิญ · Pemikar & Arram</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Bodoni+Moda:opsz,wght@6..96,400&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -16,6 +16,7 @@
 body{background:var(--paper);color:var(--ink);font-family:var(--th);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+[hidden]{display:none!important}
 header{background:var(--sky);padding:28px 20px 22px}
 .hin{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
 header h1{font-family:var(--script);font-weight:400;font-size:2.6rem;line-height:1}
@@ -56,16 +57,35 @@ main{max-width:1080px;margin:0 auto;padding:24px 20px 120px;display:grid;gap:22p
 .login[hidden]{display:none}
 .login h2{font-size:1.1rem;font-weight:600}
 .login input{border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:#fff;flex:1;min-width:0}
-.locked .grid,.locked .bar{display:none}
+.locked .grid,.locked .bar,.locked .tabs,.locked .cform{display:none!important}
 .toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,20px);opacity:0;background:var(--brown);color:#f3ebe4;padding:10px 18px;border-radius:999px;font-size:.9rem;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .toast.err{background:#8e3434}
 input[type=file]{display:none}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:none;padding:10px 16px;font-weight:500;cursor:pointer;border-bottom:3px solid transparent;color:var(--muted)}
+.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--brown)}
+.cform{display:grid;gap:18px}
+.cbox{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:12px}
+.cbox h2{font-size:1.02rem;font-weight:600}
+.cbox .hint{font-size:.8rem;color:var(--muted);margin-top:-6px}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 14px}
+.fld{display:grid;gap:4px;font-size:.85rem}
+.fld input,.fld textarea,.lrow input,.lrow textarea{font:inherit;border:1px solid var(--line);border-radius:6px;padding:7px 9px;background:#fff;width:100%;min-width:0}
+.fld textarea,.lrow textarea{resize:vertical;min-height:62px}
+.list{display:grid;gap:8px}
+.lrow{display:grid;gap:6px;align-items:start;background:#faf7f1;border:1px solid var(--line);border-radius:8px;padding:8px}
+.lrow .acts{display:flex;gap:4px}
+.lrow .acts button{border:1px solid #d8ccbb;background:#fff;border-radius:6px;width:30px;height:30px;cursor:pointer;font-size:.8rem}
+.lrow .acts button:hover{background:#f1ebe2}
+.lrow input[type=color]{padding:2px;height:36px;width:56px}
+.add{justify-self:start}
+@media(max-width:640px){.lrow{grid-template-columns:1fr!important}.lrow .acts{justify-content:flex-end}}
 </style>
 </head>
 <body>
 <header><div class="hin">
-  <h1>Manage Photos<small>PEMIKAR &amp; ARRAM · ADMIN</small></h1>
+  <h1>Manage Invitation<small>PEMIKAR &amp; ARRAM · ADMIN</small></h1>
   <a href="../" target="_blank" rel="noopener">เปิดเว็บการ์ดเชิญ ↗</a>
 </div></header>
 
@@ -77,7 +97,9 @@ input[type=file]{display:none}
     <div class="row"><input type="password" id="pw" autocomplete="current-password" required><button class="btn pri" type="submit">เข้าสู่ระบบ</button></div>
     <p class="meta" id="loginErr" role="alert"></p>
   </form>
+  <div class="tabs" role="tablist"><button type="button" role="tab" id="tabPhotos" aria-selected="true">รูปภาพ</button><button type="button" role="tab" id="tabContent" aria-selected="false">เนื้อหา</button></div>
   <div class="grid" id="grid"></div>
+  <form class="cform" id="cform" hidden onsubmit="return false"></form>
 </main>
 
 <div class="bar"><div class="bin">
@@ -190,7 +212,7 @@ function status(k){
   summary();
 }
 function changes(){return SLOTS.filter(s=>{const st=S[s.k];const capCh=s.cap&&$("c-"+s.k).value.trim()!==(current.captions[s.k]||"");return (st&&(st.fresh||st.cleared))||capCh})}
-function summary(){const c=changes(),n=c.length;$("sum").textContent=n?`มีการเปลี่ยนแปลง ${n} ช่อง: ${c.map(s=>s.label).join(", ")}`:"ยังไม่มีการเปลี่ยนแปลง";$("save").disabled=!n}
+function photoSummary(){const c=changes(),n=c.length;$("sum").textContent=n?`มีการเปลี่ยนแปลง ${n} ช่อง: ${c.map(s=>s.label).join(", ")}`:"ยังไม่มีการเปลี่ยนแปลง";$("save").disabled=!n}
 
 function loadFile(k,file){
   if(!file||!/^image\//.test(file.type)){toast("ไฟล์นี้ไม่ใช่รูปภาพ ใช้ JPG, PNG หรือ WebP",1);return}
@@ -230,7 +252,7 @@ document.querySelectorAll(".slot").forEach(card=>{
 function loadCurrent(k){const u=current.photos[k];if(!u){draw(k);return}const im=new Image();const abs=/^https?:/.test(u);im.onload=()=>{S[k]={img:im,zoom:1,cx:.5,cy:.5,fresh:false};draw(k);status(k)};im.src=abs?u:SITE+u+(u.includes("?")?"&":"?")+"t="+Date.now()}
 function setNote(){
   $("note").innerHTML=LIVE
-   ?`<b>โหมดเว็บจริง (Vercel)</b><br>เลือกหรือลากรูปมาวางในแต่ละช่อง ลากในกรอบเพื่อจัดตำแหน่ง ใช้แถบซูม แล้วกด <b>บันทึก</b> รูปจะขึ้นเว็บการ์ดเชิญทันที ระบบย่อรูปให้ได้ขนาดที่ใช้และบีบอัดเป็น JPG ให้เอง <a href="#" id="logout">ออกจากระบบ</a>`
+   ?`<b>โหมดเว็บจริง (Vercel)</b><br>แก้รูปในแท็บ <b>รูปภาพ</b> หรือแก้ข้อความในแท็บ <b>เนื้อหา</b> แล้วกด <b>บันทึก</b> เว็บการ์ดเชิญจะเปลี่ยนทันที (บันทึกแยกทีละแท็บ) <a href="#" id="logout">ออกจากระบบ</a>`
    :`<b>โหมดไฟล์ (ยังไม่เชื่อม Vercel Blob)</b><ol><li>เลือกหรือลากรูปมาวาง ลากในกรอบเพื่อจัดตำแหน่ง และใช้แถบซูม</li><li>กด <b>บันทึก</b> เพื่อดาวน์โหลดชุดรูป (.zip)</li><li>แตกไฟล์ทับที่รากโปรเจค (ได้ <code>img/</code> และ <code>photos.json</code>) แล้ว commit และ push</li></ol>เมื่อ deploy บน Vercel และเชื่อม Blob แล้ว หน้านี้จะเปลี่ยนเป็นโหมดเว็บจริงเอง`;
   const lo=$("logout");if(lo)lo.onclick=e=>{e.preventDefault();PW="";try{sessionStorage.removeItem("wi-admin-pw")}catch(x){}lock()};
 }
@@ -250,11 +272,11 @@ $("login").addEventListener("submit",async e=>{
 (async()=>{
   const live=await fetch(API+"photos",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
   if(live&&live.photos){
-    LIVE=true;$("target").value="vercel";$("target").dispatchEvent(new Event("change"));setNote();useData(live);
+    LIVE=true;$("target").value="vercel";$("target").dispatchEvent(new Event("change"));setNote();useData(live);loadContent();
     const ok=PW&&await fetch(API+"auth",{method:"POST",headers:{"x-admin-password":PW}}).then(r=>r.ok).catch(()=>false);
     if(ok)unlock();else lock();
   }else{
-    LIVE=false;$("target").value="manual";$("target").dispatchEvent(new Event("change"));$("target").querySelector('[value="vercel"]').disabled=true;setNote();
+    LIVE=false;loadContent();$("target").value="manual";$("target").dispatchEvent(new Event("change"));$("target").querySelector('[value="vercel"]').disabled=true;setNote();
     const j=await fetch(SITE+"photos.json?v="+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
     if(j)useData(j);else{SLOTS.forEach(s=>status(s.k));toast("อ่าน photos.json ไม่ได้ ถ้าเปิดไฟล์ตรง ๆ ให้รันผ่าน npm start",1)}
   }
@@ -264,6 +286,7 @@ $("login").addEventListener("submit",async e=>{
 $("target").addEventListener("change",e=>{$("save").textContent=e.target.value==="manual"?"ดาวน์โหลดชุดรูป (.zip)":"บันทึก"});
 $("target").dispatchEvent(new Event("change"));
 $("save").onclick=async()=>{
+  if(TAB==="content")return saveContent();
   const btn=$("save");btn.disabled=true;
   try{
     for(const s of SLOTS){const st=S[s.k];if(st&&st.fresh&&!st.blob)await exportSlot(s.k)}
@@ -279,6 +302,88 @@ $("save").onclick=async()=>{
   }catch(err){toast(err.message||"บันทึกไม่สำเร็จ",1)}
   finally{summary()}
 };
+
+/* ===================== แท็บเนื้อหา ===================== */
+var TAB="photos",CSNAP="",CDATA=null;
+const CF={
+  basic:[["bride","ชื่อเจ้าสาว (อังกฤษ)"],["groom","ชื่อเจ้าบ่าว (อังกฤษ)"]],
+  date:[["when","วันและเวลาเริ่มงาน (เวลาไทย)","datetime-local"],["rsvpBy","ตอบรับภายใน (ข้อความ)"]],
+  venue:[["venue","ชื่อสถานที่"],["areaEn","เมือง (อังกฤษ)"],["areaTh","ที่อยู่ / เขต (ไทย)"],["mapUrl","ลิงก์ Google Maps"]],
+  schedule:[["time","เวลา"],["title","รายการ"],["note","รายละเอียด (ไม่บังคับ)"]],
+  dressColors:[["hex","สี","color"],["name","ชื่อสี"]],
+  faq:[["q","คำถาม (อังกฤษ)"],["a","คำตอบ","textarea"]],
+  timeline:[["year","ปี"],["title","หัวข้อ"],["text","เรื่องราว","textarea"]]
+};
+const toLocal=iso=>{const d=new Date(iso);return isNaN(d)?"":new Date(d.getTime()+7*3600e3).toISOString().slice(0,16)};
+const fromLocal=v=>v?v+":00+07:00":"";
+function fld(key,label,type,val){const w=document.createElement("label");w.className="fld";w.append(label);
+  const inp=document.createElement(type==="textarea"?"textarea":"input");if(type!=="textarea")inp.type=type||"text";inp.dataset.key=key;inp.value=val??"";w.append(inp);return w}
+function box(title,hint){const b=document.createElement("section");b.className="cbox";const h=document.createElement("h2");h.textContent=title;b.append(h);if(hint){const p=document.createElement("p");p.className="hint";p.textContent=hint;b.append(p)}return b}
+function listEditor(name,rows,blank){
+  const wrap=document.createElement("div"),list=document.createElement("div");list.className="list";list.dataset.list=name;
+  const addRow=r=>{const row=document.createElement("div");row.className="lrow";const cols=CF[name].map(f=>f[2]==="textarea"?"2fr":f[2]==="color"?"auto":"1fr");
+    row.style.gridTemplateColumns=cols.join(" ")+" auto";
+    CF[name].forEach(([k,l,t])=>{const f=fld(k,l,t,r[k]);row.append(f)});
+    const acts=document.createElement("div");acts.className="acts";
+    [["↑","เลื่อนขึ้น",()=>row.previousElementSibling&&list.insertBefore(row,row.previousElementSibling)],["↓","เลื่อนลง",()=>row.nextElementSibling&&list.insertBefore(row.nextElementSibling,row)],["✕","ลบ",()=>row.remove()]]
+      .forEach(([t,a,fn])=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.title=a;b.setAttribute("aria-label",a);b.onclick=()=>{fn();contentSummary()};acts.append(b)});
+    row.append(acts);list.append(row)};
+  rows.forEach(addRow);
+  const add=document.createElement("button");add.type="button";add.className="btn add";add.textContent="+ เพิ่มรายการ";add.onclick=()=>{addRow(blank);contentSummary()};
+  wrap.append(list,add);return wrap;
+}
+function buildForm(c){
+  const f=$("cform");f.replaceChildren();
+  let b=box("บ่าวสาว","ตัวย่อบนตราครั่งและโมโนแกรมใช้ตัวแรกของชื่อ เรียงเจ้าสาวก่อน");const g=document.createElement("div");g.className="f2";CF.basic.forEach(([k,l])=>g.append(fld(k,l,"text",c[k])));b.append(g);f.append(b);
+  b=box("วันและเวลา","นับถอยหลังและวันที่ทุกจุดในเว็บจะเปลี่ยนตาม");const g2=document.createElement("div");g2.className="f2";g2.append(fld("when",CF.date[0][1],"datetime-local",toLocal(c.when)),fld("rsvpBy",CF.date[1][1],"text",c.rsvpBy));b.append(g2);f.append(b);
+  b=box("สถานที่");const g3=document.createElement("div");g3.className="f2";CF.venue.forEach(([k,l])=>g3.append(fld(k,l,k==="mapUrl"?"url":"text",c[k])));b.append(g3);f.append(b);
+  b=box("กำหนดการ (The Day's Events)");b.append(listEditor("schedule",c.schedule||[],{time:"",title:"",note:""}));f.append(b);
+  b=box("Dress Code");b.append(fld("dressText","ข้อความ","textarea",c.dressText),listEditor("dressColors",c.dressColors||[],{hex:"#cccccc",name:""}));f.append(b);
+  b=box("ที่จอดรถ");b.append(fld("parking","ข้อความ","textarea",c.parking));f.append(b);
+  b=box("FAQ","ปุ่ม RSVP HERE จะแสดงต่อจากคำถามข้อแรก");b.append(listEditor("faq",c.faq||[],{q:"",a:""}));f.append(b);
+  b=box("Registry");b.append(fld("registry","ข้อความ","textarea",c.registry));f.append(b);
+  b=box("เรื่องราวของเรา","คำบรรยายใต้รูปเรื่องราวแก้ได้ในแท็บรูปภาพ");b.append(fld("storyIntro","ข้อความเปิด","textarea",c.storyIntro),listEditor("timeline",c.timeline||[],{year:"",title:"",text:""}));f.append(b);
+  CSNAP=JSON.stringify(collect());contentSummary();
+}
+function collect(){
+  const f=$("cform"),top=k=>{const e=f.querySelector(`.cbox > .fld [data-key="${k}"], .f2 [data-key="${k}"]`);return e?e.value.trim():""};
+  const c={};["bride","groom","rsvpBy","venue","areaEn","areaTh","mapUrl","dressText","parking","registry","storyIntro"].forEach(k=>c[k]=top(k));
+  c.when=fromLocal(top("when"));
+  Object.keys(CF).filter(k=>f.querySelector(`[data-list="${k}"]`)).forEach(k=>{c[k]=[...f.querySelectorAll(`[data-list="${k}"] > .lrow`)].map(row=>{const o={};CF[k].forEach(([key])=>o[key]=row.querySelector(`[data-key="${key}"]`).value.trim());return o}).filter(o=>Object.values(o).some(v=>v&&v!=="#cccccc"))});
+  return c;
+}
+function contentDirty(){return CSNAP&&JSON.stringify(collect())!==CSNAP}
+function contentSummary(){if(TAB!=="content")return;const d=contentDirty();$("sum").textContent=d?"มีการแก้ไขเนื้อหาที่ยังไม่ได้บันทึก":"เนื้อหายังไม่มีการเปลี่ยนแปลง";$("save").disabled=!d}
+function summary(){TAB==="content"?contentSummary():photoSummary()}
+$("cform").addEventListener("input",contentSummary);
+function showTab(t){TAB=t;$("tabPhotos").setAttribute("aria-selected",t==="photos");$("tabContent").setAttribute("aria-selected",t==="content");
+  $("grid").hidden=t!=="photos";$("cform").hidden=t!=="content";
+  $("save").textContent=$("target").value==="manual"?(t==="content"?"ดาวน์โหลด content.json":"ดาวน์โหลดชุดรูป (.zip)"):"บันทึก";summary()}
+$("tabPhotos").onclick=()=>showTab("photos");$("tabContent").onclick=()=>showTab("content");
+$("target").addEventListener("change",()=>showTab(TAB));
+addEventListener("beforeunload",e=>{if(contentDirty()||changes().length){e.preventDefault();e.returnValue=""}});
+async function loadContent(){
+  let j=null;
+  if(LIVE)j=await fetch(API+"content",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
+  if(!j||!j.content)j=await fetch(SITE+"content.json?v="+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
+  CDATA=(j&&j.content)||{};buildForm(CDATA);
+}
+async function saveContent(){
+  const btn=$("save");btn.disabled=true;const content=collect();
+  if(!content.bride||!content.groom){toast("กรุณากรอกชื่อบ่าวสาว",1);btn.disabled=false;return}
+  if(!content.when){toast("กรุณาเลือกวันและเวลา",1);btn.disabled=false;return}
+  try{
+    if($("target").value==="vercel"){
+      const r=await fetch(API+"content",{method:"POST",headers:{"content-type":"application/json","x-admin-password":PW},body:JSON.stringify({content})});
+      const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"บันทึกไม่สำเร็จ ("+r.status+")");
+      CDATA=j.content;buildForm(CDATA);toast("บันทึกแล้ว เว็บการ์ดเชิญเปลี่ยนทันที");
+    }else{
+      const blob=new Blob([JSON.stringify({version:1,updated:new Date().toISOString(),content},null,2)+"\n"],{type:"application/json"});
+      const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="content.json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
+      CSNAP=JSON.stringify(content);toast("ดาวน์โหลดแล้ว วาง content.json ทับที่รากโปรเจค แล้ว commit และ push");
+    }
+  }catch(err){toast(err.message||"บันทึกไม่สำเร็จ",1)}finally{contentSummary()}
+}
 </script>
 </body>
 </html>
