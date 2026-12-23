@@ -1,0 +1,16 @@
+{
+  "name": "wedding-invitation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pemikar & Arram wedding invitation (static site + Vercel Blob photo admin)",
+  "scripts": {
+    "start": "npx --yes serve@14 . -l 8000"
+  },
+  "dependencies": {
+    "@vercel/blob": "2.9.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

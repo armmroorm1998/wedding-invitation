@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>จัดการรูป · Pemikar & Arram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Bodoni+Moda:opsz,wght@6..96,400&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Admin: list of photo slots, each with picker + crop preview; export as zip (img/ + photos.json). */
+:root{--paper:#f7f4ee;--card:#fffdf9;--sky:#a9bfdc;--navy:#5f7ea6;--brown:#3d2c29;--ink:#2d2523;--muted:#6f6460;--line:#e4ddd2;--ok:#4f7d5a;--warn:#a5682a;
+--script:"Pinyon Script","Sarabun",cursive;--didone:"Bodoni Moda","Sarabun",serif;--th:"Sarabun",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--th);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+header{background:var(--sky);padding:28px 20px 22px}
+.hin{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+header h1{font-family:var(--script);font-weight:400;font-size:2.6rem;line-height:1}
+header h1 small{display:block;font-family:var(--didone);font-size:.9rem;letter-spacing:.14em;margin-top:6px}
+header a{color:var(--ink)}
+main{max-width:1080px;margin:0 auto;padding:24px 20px 120px;display:grid;gap:22px}
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:8px;padding:14px 16px;font-size:.92rem}
+.note b{font-weight:600}
+.note ol{padding-left:1.2em;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.slot{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:10px}
+.slot h2{font-size:1.02rem;font-weight:600;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.slot h2 small{font-weight:400;font-size:.78rem;color:var(--muted)}
+.st{font-size:.72rem;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.st.empty{background:#eee9e1;color:var(--muted)}.st.cur{background:#e3ecf6;color:var(--navy)}.st.new{background:#e2efe5;color:var(--ok)}
+.stage{position:relative;background:#e9e4dc;border-radius:6px;overflow:hidden;touch-action:none;cursor:grab}
+.stage canvas{display:block;width:100%;height:100%}
+.stage.drag{cursor:grabbing}
+.stage .ph{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--muted);font-size:.85rem;gap:4px;border:2px dashed #cfc5b6;border-radius:6px;pointer-events:none}
+.stage.has .ph{display:none}
+.stage.over{outline:3px solid var(--navy)}
+.ctl{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center;font-size:.85rem}
+.ctl input[type=range]{width:100%;accent-color:var(--navy)}
+.ctl input[type=text]{border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:#fff;width:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:1px solid #cdbfae;background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;font-size:.88rem;transition:background .2s}
+.btn:hover{background:#f1ebe2}
+.btn.pri{background:var(--brown);border-color:var(--brown);color:#f3ebe4}
+.btn.pri:hover{filter:brightness(1.2);background:var(--brown)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.meta{font-size:.76rem;color:var(--muted);min-height:1.2em}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,253,249,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:12px 20px}
+.bin{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.bin p{font-size:.88rem}
+.sel{display:flex;gap:8px;align-items:center;font-size:.85rem}
+.sel select{font:inherit;border:1px solid var(--line);border-radius:6px;padding:5px 8px;background:#fff}
+.login{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;max-width:420px;display:grid;gap:10px}
+.login[hidden]{display:none}
+.login h2{font-size:1.1rem;font-weight:600}
+.login input{border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:#fff;flex:1;min-width:0}
+.locked .grid,.locked .bar{display:none}
+.toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,20px);opacity:0;background:var(--brown);color:#f3ebe4;padding:10px 18px;border-radius:999px;font-size:.9rem;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.err{background:#8e3434}
+input[type=file]{display:none}
+</style>
+</head>
+<body>
+<header><div class="hin">
+  <h1>Manage Photos<small>PEMIKAR &amp; ARRAM · ADMIN</small></h1>
+  <a href="../" target="_blank" rel="noopener">เปิดเว็บการ์ดเชิญ ↗</a>
+</div></header>
+
+<main>
+  <div class="note" id="note"></div>
+  <form class="login" id="login" hidden>
+    <h2>เข้าสู่ระบบจัดการรูป</h2>
+    <label for="pw">รหัสผ่าน admin</label>
+    <div class="row"><input type="password" id="pw" autocomplete="current-password" required><button class="btn pri" type="submit">เข้าสู่ระบบ</button></div>
+    <p class="meta" id="loginErr" role="alert"></p>
+  </form>
+  <div class="grid" id="grid"></div>
+</main>
+
+<div class="bar"><div class="bin">
+  <p id="sum">ยังไม่มีรูปใหม่</p>
+  <div class="row">
+    <label class="sel" title="เว็บจริง = อัปโหลดขึ้น Vercel Blob แล้วเว็บเปลี่ยนทันที, ดาวน์โหลด .zip = ไฟล์สำหรับใส่ใน repo เอง">บันทึกไปที่
+      <select id="target"><option value="vercel">เว็บจริง (Vercel)</option><option value="manual">ดาวน์โหลด .zip</option></select></label>
+    <button class="btn pri" id="save" type="button" disabled>บันทึก</button>
+  </div>
+</div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="file" accept="image/jpeg,image/png,image/webp">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+/* ===== ช่องรูปในเว็บ (ต้องตรงกับ data-k ใน index.html) ===== */
+const SLOTS=[
+  {k:"polaroid",label:"โพลารอยด์หน้าการ์ด",w:1080,h:1200,cap:false},
+  {k:"s1",label:"เรื่องราว รูปที่ 1",w:1200,h:1500,cap:true},
+  {k:"s2",label:"เรื่องราว รูปที่ 2",w:1200,h:1500,cap:true},
+  {k:"s3",label:"เรื่องราว รูปที่ 3",w:1200,h:1500,cap:true},
+  {k:"s4",label:"เรื่องราว รูปที่ 4",w:1200,h:1500,cap:true}
+];
+const QUALITY=.85, SITE="../", API="../api/";
+let LIVE=false, PW="";
+try{PW=sessionStorage.getItem("wi-admin-pw")||""}catch(e){}
+
+/* ===== ที่เก็บรูป: เพิ่มตัวเชื่อมต่อจริงในอนาคตตรงนี้ ===== */
+const STORAGE={
+  async manual(files,json){
+    const dl=(blob,name)=>{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)};
+    if(typeof JSZip==="undefined"){ // สำรอง: โหลดไลบรารี zip ไม่ได้ ดาวน์โหลดเป็นไฟล์แยก
+      for(const f of files){dl(f.blob,f.path.replace("/","_"));await new Promise(r=>setTimeout(r,400))}
+      dl(new Blob([JSON.stringify(json,null,2)+"\n"],{type:"application/json"}),"photos.json");
+      return "ดาวน์โหลดเป็นไฟล์แยกแล้ว: เปลี่ยนชื่อ img_xxx.jpg เป็น img/xxx.jpg แล้ววาง photos.json ที่รากโปรเจค";
+    }
+    const zip=new JSZip();
+    files.forEach(f=>zip.file(f.path,f.blob));
+    zip.file("photos.json",JSON.stringify(json,null,2)+"\n");
+    const blob=await zip.generateAsync({type:"blob"});
+    dl(blob,"wedding-photos-"+new Date().toISOString().slice(0,10)+".zip");
+    return "ดาวน์โหลดแล้ว แตกไฟล์ทับที่รากโปรเจค แล้ว commit และ push";
+  },
+  async vercel(files,json){
+    const H={"x-admin-password":PW};
+    for(const f of files){ // อัปโหลดทีละรูป
+      const r=await fetch(API+"upload?slot="+f.k,{method:"POST",headers:Object.assign({"content-type":"image/jpeg"},H),body:f.blob});
+      const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"อัปโหลดรูปไม่สำเร็จ ("+r.status+")");
+      json.photos[f.k]=j.url;
+    }
+    const r=await fetch(API+"save",{method:"POST",headers:Object.assign({"content-type":"application/json"},H),body:JSON.stringify(json)});
+    const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"บันทึกไม่สำเร็จ ("+r.status+")");
+    Object.assign(json,j);
+    return "บันทึกแล้ว เว็บการ์ดเชิญเปลี่ยนทันที";
+  }
+};
+
+/* ===== state ===== */
+let current={version:1,updated:"",photos:{},captions:{}};
+const S={}; // k -> {img, zoom, cx, cy, blob, size, cap}
+const $=id=>document.getElementById(id);
+function toast(t,err){const e=$("toast");e.textContent=t;e.classList.toggle("err",!!err);e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),3600)}
+const kb=n=>Math.round(n/1024)+" KB";
+
+/* ===== build cards ===== */
+$("grid").innerHTML=SLOTS.map(s=>`
+  <section class="slot" data-k="${s.k}">
+    <h2><span>${s.label}<br><small>${s.w} × ${s.h} px</small></span><span class="st empty" data-st>ว่าง</span></h2>
+    <div class="stage" data-stage style="aspect-ratio:${s.w}/${s.h}" tabindex="0" aria-label="พื้นที่ปรับกรอบรูป ${s.label}">
+      <canvas width="${Math.round(s.w/3)}" height="${Math.round(s.h/3)}"></canvas>
+      <div class="ph"><span>📷</span>แตะหรือลากรูปมาวาง</div>
+    </div>
+    <div class="ctl"><label for="z-${s.k}">ซูม</label><input type="range" id="z-${s.k}" min="1" max="3" step=".01" value="1" disabled>
+      ${s.cap?`<label for="c-${s.k}">คำบรรยาย</label><input type="text" id="c-${s.k}" maxlength="24">`:""}</div>
+    <div class="row"><button class="btn" type="button" data-pick>เลือกรูป</button><button class="btn" type="button" data-reset disabled>ยกเลิกรูปใหม่</button><button class="btn" type="button" data-clear>เอารูปออก</button></div>
+    <p class="meta" data-meta></p>
+  </section>`).join("");
+
+function draw(k){
+  const st=S[k],card=document.querySelector(`.slot[data-k="${k}"]`),cv=card.querySelector("canvas"),g=cv.getContext("2d");
+  g.fillStyle="#e9e4dc";g.fillRect(0,0,cv.width,cv.height);
+  if(!st||!st.img)return;
+  renderTo(g,cv.width,cv.height,st);
+}
+function renderTo(g,W,H,st){
+  const im=st.img,base=Math.max(W/im.width,H/im.height),sc=base*st.zoom,dw=im.width*sc,dh=im.height*sc;
+  // cx,cy = จุดศูนย์กลางของรูป (0..1) ที่อยู่กลางกรอบ; จำกัดไม่ให้เห็นขอบว่าง
+  const minX=W/2/dw,maxX=1-minX,minY=H/2/dh,maxY=1-minY;
+  st.cx=Math.min(maxX,Math.max(minX,st.cx));st.cy=Math.min(maxY,Math.max(minY,st.cy));
+  g.imageSmoothingQuality="high";g.drawImage(im,W/2-st.cx*dw,H/2-st.cy*dh,dw,dh);
+}
+async function exportSlot(k){
+  const s=SLOTS.find(x=>x.k===k),st=S[k],c=document.createElement("canvas");c.width=s.w;c.height=s.h;
+  renderTo(c.getContext("2d"),s.w,s.h,st);
+  st.blob=await new Promise(r=>c.toBlob(r,"image/jpeg",QUALITY));
+  status(k);
+}
+let exT={};
+function queueExport(k){clearTimeout(exT[k]);exT[k]=setTimeout(()=>exportSlot(k),250)}
+
+function status(k){
+  const card=document.querySelector(`.slot[data-k="${k}"]`),st=S[k],tag=card.querySelector("[data-st]"),meta=card.querySelector("[data-meta]");
+  card.querySelector("[data-reset]").disabled=!(st&&st.fresh);
+  card.querySelector("input[type=range]").disabled=!(st&&st.fresh);
+  card.querySelector("[data-stage]").classList.toggle("has",!!(st&&st.img));
+  if(st&&st.fresh){tag.className="st new";tag.textContent="รูปใหม่";meta.textContent=st.blob?`ไฟล์ที่จะได้: img/${k}.jpg · ${kb(st.blob.size)}`+(st.blob.size>520*1024?" (ค่อนข้างใหญ่)":""):"กำลังย่อรูป..."}
+  else if(st&&st.img){tag.className="st cur";tag.textContent="รูปปัจจุบัน";meta.textContent=current.photos[k]||""}
+  else if(st&&st.cleared){tag.className="st empty";tag.textContent="จะเอาออก";meta.textContent="ช่องนี้จะแสดงกรอบรอรูป"}
+  else{tag.className="st empty";tag.textContent="ว่าง";meta.textContent=""}
+  summary();
+}
+function changes(){return SLOTS.filter(s=>{const st=S[s.k];const capCh=s.cap&&$("c-"+s.k).value.trim()!==(current.captions[s.k]||"");return (st&&(st.fresh||st.cleared))||capCh})}
+function summary(){const c=changes(),n=c.length;$("sum").textContent=n?`มีการเปลี่ยนแปลง ${n} ช่อง: ${c.map(s=>s.label).join(", ")}`:"ยังไม่มีการเปลี่ยนแปลง";$("save").disabled=!n}
+
+function loadFile(k,file){
+  if(!file||!/^image\//.test(file.type)){toast("ไฟล์นี้ไม่ใช่รูปภาพ ใช้ JPG, PNG หรือ WebP",1);return}
+  const url=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{const s=SLOTS.find(x=>x.k===k);
+    S[k]={img:im,zoom:1,cx:.5,cy:.5,fresh:true,blob:null};
+    document.getElementById("z-"+k).value=1;draw(k);status(k);exportSlot(k);
+    if(im.width<s.w||im.height<s.h)toast(`รูปเล็กกว่าขนาดแนะนำ (${im.width}×${im.height}) อาจไม่คม`)};
+  im.onerror=()=>toast("เปิดรูปนี้ไม่ได้",1);im.src=url;
+}
+
+/* ===== interactions ===== */
+let pickFor=null;
+$("file").addEventListener("change",e=>{if(pickFor&&e.target.files[0])loadFile(pickFor,e.target.files[0]);e.target.value=""});
+document.querySelectorAll(".slot").forEach(card=>{
+  const k=card.dataset.k,stage=card.querySelector("[data-stage]"),cv=stage.querySelector("canvas");
+  const pick=()=>{pickFor=k;$("file").click()};
+  card.querySelector("[data-pick]").onclick=pick;
+  card.querySelector("[data-reset]").onclick=()=>{delete S[k];loadCurrent(k);status(k)};
+  card.querySelector("[data-clear]").onclick=()=>{S[k]={cleared:true};draw(k);status(k)};
+  card.querySelector("input[type=range]").oninput=e=>{const st=S[k];if(!st||!st.fresh)return;st.zoom=+e.target.value;draw(k);queueExport(k)};
+  const cap=card.querySelector("input[type=text]");if(cap)cap.oninput=summary;
+  ["dragenter","dragover"].forEach(t=>stage.addEventListener(t,e=>{e.preventDefault();stage.classList.add("over")}));
+  ["dragleave","drop"].forEach(t=>stage.addEventListener(t,e=>{e.preventDefault();stage.classList.remove("over")}));
+  stage.addEventListener("drop",e=>{const f=e.dataTransfer.files[0];if(f)loadFile(k,f)});
+  let drag=null,moved=false;
+  stage.addEventListener("pointerdown",e=>{const st=S[k];moved=false;if(!st||!st.fresh){return}drag={x:e.clientX,y:e.clientY,cx:st.cx,cy:st.cy};stage.setPointerCapture(e.pointerId);stage.classList.add("drag")});
+  stage.addEventListener("pointermove",e=>{if(!drag)return;const st=S[k],r=cv.getBoundingClientRect(),im=st.img,sc=Math.max(r.width/im.width,r.height/im.height)*st.zoom;
+    if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>3)moved=true;
+    st.cx=drag.cx-(e.clientX-drag.x)/(im.width*sc);st.cy=drag.cy-(e.clientY-drag.y)/(im.height*sc);draw(k)});
+  stage.addEventListener("pointerup",()=>{const was=drag;drag=null;stage.classList.remove("drag");if(was&&moved)queueExport(k);else if(!S[k]||!S[k].fresh)pick()});
+  stage.addEventListener("keydown",e=>{const st=S[k];if(e.key==="Enter"||e.key===" "){e.preventDefault();pick();return}
+    if(!st||!st.fresh)return;const d={ArrowLeft:[-.02,0],ArrowRight:[.02,0],ArrowUp:[0,-.02],ArrowDown:[0,.02]}[e.key];if(d){e.preventDefault();st.cx+=d[0];st.cy+=d[1];draw(k);queueExport(k)}});
+});
+
+/* ===== load current photos.json ===== */
+function loadCurrent(k){const u=current.photos[k];if(!u){draw(k);return}const im=new Image();const abs=/^https?:/.test(u);im.onload=()=>{S[k]={img:im,zoom:1,cx:.5,cy:.5,fresh:false};draw(k);status(k)};im.src=abs?u:SITE+u+(u.includes("?")?"&":"?")+"t="+Date.now()}
+function setNote(){
+  $("note").innerHTML=LIVE
+   ?`<b>โหมดเว็บจริง (Vercel)</b><br>เลือกหรือลากรูปมาวางในแต่ละช่อง ลากในกรอบเพื่อจัดตำแหน่ง ใช้แถบซูม แล้วกด <b>บันทึก</b> รูปจะขึ้นเว็บการ์ดเชิญทันที ระบบย่อรูปให้ได้ขนาดที่ใช้และบีบอัดเป็น JPG ให้เอง <a href="#" id="logout">ออกจากระบบ</a>`
+   :`<b>โหมดไฟล์ (ยังไม่เชื่อม Vercel Blob)</b><ol><li>เลือกหรือลากรูปมาวาง ลากในกรอบเพื่อจัดตำแหน่ง และใช้แถบซูม</li><li>กด <b>บันทึก</b> เพื่อดาวน์โหลดชุดรูป (.zip)</li><li>แตกไฟล์ทับที่รากโปรเจค (ได้ <code>img/</code> และ <code>photos.json</code>) แล้ว commit และ push</li></ol>เมื่อ deploy บน Vercel และเชื่อม Blob แล้ว หน้านี้จะเปลี่ยนเป็นโหมดเว็บจริงเอง`;
+  const lo=$("logout");if(lo)lo.onclick=e=>{e.preventDefault();PW="";try{sessionStorage.removeItem("wi-admin-pw")}catch(x){}lock()};
+}
+function useData(j){
+  current=Object.assign({version:1,updated:"",photos:{},captions:{}},j,{photos:j.photos||{},captions:j.captions||{}});
+  SLOTS.forEach(s=>{delete S[s.k];if(s.cap)$("c-"+s.k).value=current.captions[s.k]||"";loadCurrent(s.k);status(s.k)});
+}
+function lock(){document.body.classList.add("locked");$("login").hidden=false;$("pw").focus()}
+async function unlock(){document.body.classList.remove("locked");$("login").hidden=true}
+$("login").addEventListener("submit",async e=>{
+  e.preventDefault();$("loginErr").textContent="";const pw=$("pw").value;
+  const r=await fetch(API+"auth",{method:"POST",headers:{"x-admin-password":pw}}).catch(()=>null);
+  const j=r?await r.json().catch(()=>({})):{};
+  if(!r||!r.ok){$("loginErr").textContent=j.error||"เชื่อมต่อไม่ได้";return}
+  PW=pw;try{sessionStorage.setItem("wi-admin-pw",pw)}catch(x){}$("pw").value="";unlock();
+});
+(async()=>{
+  const live=await fetch(API+"photos",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
+  if(live&&live.photos){
+    LIVE=true;$("target").value="vercel";$("target").dispatchEvent(new Event("change"));setNote();useData(live);
+    const ok=PW&&await fetch(API+"auth",{method:"POST",headers:{"x-admin-password":PW}}).then(r=>r.ok).catch(()=>false);
+    if(ok)unlock();else lock();
+  }else{
+    LIVE=false;$("target").value="manual";$("target").dispatchEvent(new Event("change"));$("target").querySelector('[value="vercel"]').disabled=true;setNote();
+    const j=await fetch(SITE+"photos.json?v="+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
+    if(j)useData(j);else{SLOTS.forEach(s=>status(s.k));toast("อ่าน photos.json ไม่ได้ ถ้าเปิดไฟล์ตรง ๆ ให้รันผ่าน npm start",1)}
+  }
+})();
+
+/* ===== save ===== */
+$("target").addEventListener("change",e=>{$("save").textContent=e.target.value==="manual"?"ดาวน์โหลดชุดรูป (.zip)":"บันทึก"});
+$("target").dispatchEvent(new Event("change"));
+$("save").onclick=async()=>{
+  const btn=$("save");btn.disabled=true;
+  try{
+    for(const s of SLOTS){const st=S[s.k];if(st&&st.fresh&&!st.blob)await exportSlot(s.k)}
+    const files=[],photos=Object.assign({},current.photos),captions=Object.assign({},current.captions);
+    SLOTS.forEach(s=>{const st=S[s.k];
+      if(st&&st.fresh){files.push({k:s.k,path:`img/${s.k}.jpg`,blob:st.blob});photos[s.k]=`img/${s.k}.jpg?v=${Date.now().toString(36)}`}
+      else if(st&&st.cleared)photos[s.k]="";
+      if(s.cap){const v=$("c-"+s.k).value.trim();if(v)captions[s.k]=v;else delete captions[s.k]}});
+    const json={version:1,updated:new Date().toISOString(),photos,captions};
+    const msg=await STORAGE[$("target").value](files,json);
+    if($("target").value==="vercel")useData(json);else{current=json;SLOTS.forEach(s=>{const st=S[s.k];if(st&&st.fresh)st.fresh=false;if(st&&st.cleared)delete S[s.k];status(s.k)})}
+    toast(msg);
+  }catch(err){toast(err.message||"บันทึกไม่สำเร็จ",1)}
+  finally{summary()}
+};
+</script>
+</body>
+</html>
