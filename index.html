@@ -397,6 +397,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 
 .reg svg{width:80px;height:60px}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease var(--rd,0ms),transform .9s cubic-bezier(.2,.7,.2,1) var(--rd,0ms)}
 .rv.in{opacity:1;transform:none}
+.tx .wd{display:inline-block;white-space:nowrap}
 .tx .ch{display:inline-block;white-space:pre;opacity:0;filter:blur(8px)}
 .tx.in .ch{animation:chIn 1s ease var(--cd,0s) forwards}
 @keyframes chIn{to{opacity:1;filter:blur(0)}}
@@ -479,6 +480,8 @@ input:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 
 </section>
 
 <script>
+/* โหมดพรีวิวจากหน้า /manage-admin: แสดงข้อมูลที่ยังไม่บันทึก และไม่ส่งข้อมูลจริง */
+const PREVIEW=new URLSearchParams(location.search).has("preview")&&window.parent!==window;
 const CFG={
   bride:"Pemikar",groom:"Arram",short:"Pemikar & Arram",venue:"Amore Wedding Hall",
   mapUrl:"https://maps.app.goo.gl/YMicJJ7Zc9MUKCJr5",when:"2027-12-11T07:00:00+07:00",
@@ -548,7 +551,7 @@ function renderContent(c){
 /* รูปภาพ: แก้ได้จากหน้า /manage-admin */
 function applyPhotos(ph,cap){
   document.querySelectorAll(".slot[data-k]").forEach(el=>{const u=ph[el.dataset.k];const old=el.querySelector("img");
-    if(!u){if(old)old.remove();el.classList.remove("filled");return}
+    if(!u||!/^(https?:|blob:|img\/)/.test(u)){if(old)old.remove();el.classList.remove("filled");return}
     if(old&&old.getAttribute("src")===u)return;
     const i=new Image();i.alt="รูปคู่บ่าวสาว";i.onload=()=>{if(old)old.remove();el.appendChild(i);el.classList.add("filled")};i.src=u});
   if(cap)document.querySelectorAll(".pg").forEach(f=>{const k=f.querySelector(".slot").dataset.k,c=cap[k];if(c)f.querySelector("p").textContent=c});
@@ -557,9 +560,9 @@ applyPhotos(CFG.photos);
 /* ลำดับ: /api/photos (Vercel Blob ที่แก้จาก /manage-admin) → photos.json ในโปรเจค */
 renderContent(DEFAULT_CONTENT);
 const getC=u=>fetch(u,{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).then(j=>j&&j.content?j.content:Promise.reject());
-getC("api/content").catch(()=>getC("content.json?v="+Date.now())).then(renderContent).catch(()=>{});
+if(!PREVIEW)getC("api/content").catch(()=>getC("content.json?v="+Date.now())).then(renderContent).catch(()=>{});
 const getJSON=u=>fetch(u,{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).then(j=>j&&j.photos?j:Promise.reject());
-getJSON("api/photos").catch(()=>getJSON("photos.json?v="+Date.now())).then(j=>applyPhotos(Object.assign({},CFG.photos,j.photos),j.captions)).catch(()=>{});
+if(!PREVIEW)getJSON("api/photos").catch(()=>getJSON("photos.json?v="+Date.now())).then(j=>applyPhotos(Object.assign({},CFG.photos,j.photos),j.captions)).catch(()=>{});
 
 /* ---------- hydrangea generator (seeded, every cluster different) ---------- */
 function rng(seed){let s=seed|0;return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -665,7 +668,7 @@ const RV=".evt .sprig,.evh,.evd,.evt .sched li,.ghead,.frame,.ctr,.dots span,.fa
 const TX=".evh,.ghead,.frame h3,.foot h3,.lead h2,.dhead h1";
 let io=null;
 function splitText(el){if(el.dataset.split)return;el.dataset.split=1;
-  const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();[...c.textContent].forEach(ch=>{const sp=document.createElement("span");sp.className="ch";sp.textContent=ch;sp.style.setProperty("--cd",(Math.random()*.9).toFixed(2)+"s");f.appendChild(sp)});c.replaceWith(f)}else if(c.nodeType===1)walk(c)})};walk(el)}
+  const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));return}const wd=document.createElement("span");wd.className="wd";[...w].forEach(ch=>{const sp=document.createElement("span");sp.className="ch";sp.textContent=ch;sp.style.setProperty("--cd",(Math.random()*.9).toFixed(2)+"s");wd.appendChild(sp)});f.appendChild(wd)});c.replaceWith(f)}else if(c.nodeType===1)walk(c)})};walk(el)}
 function reveal(root){
   if(io)io.disconnect();
   io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -6% 0px"});
@@ -678,7 +681,18 @@ function reveal(root){
 addEventListener("scroll",()=>{if(innerHeight+scrollY>=document.documentElement.scrollHeight-24)document.querySelectorAll(".view:not([hidden]) .rv:not(.in),.view:not([hidden]) .tx:not(.in)").forEach(el=>{el.classList.add("in");io&&io.unobserve(el)})},{passive:true});
 function blurIn(root){root.querySelectorAll(".bl").forEach(el=>{if(el.dataset.done)return;el.dataset.done=1;const t=el.textContent;el.textContent="";[...t].forEach(ch=>{const s=document.createElement("span");s.textContent=ch;s.style.animationDelay=(Math.random()*1.1).toFixed(2)+"s";el.appendChild(s)})})}
 addEventListener("hashchange",()=>{const v=document.getElementById("veil");v.classList.add("on");setTimeout(()=>{route();if((location.hash||"#invite")==="#invite")window.scrollTo(0,0);requestAnimationFrame(()=>v.classList.remove("on"))},350)});
-if(location.hash&&location.hash!=="#invite"){intro.classList.add("gone");board.classList.remove("pre");document.getElementById("fab").classList.add("show")}
+if((location.hash&&location.hash!=="#invite")||(PREVIEW&&!new URLSearchParams(location.search).has("intro"))){intro.classList.add("gone");board.classList.remove("pre");document.getElementById("fab").classList.add("show")}
+if(PREVIEW){
+  const bar=document.createElement("div");bar.textContent="ตัวอย่าง · ยังไม่ได้บันทึก";
+  bar.style.cssText="position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:200;background:rgba(61,44,41,.92);color:#f3ebe4;font-size:.78rem;padding:6px 14px;border-radius:999px;pointer-events:none";
+  document.body.appendChild(bar);
+  addEventListener("message",e=>{
+    if(e.origin!==location.origin||e.source!==window.parent||!e.data||e.data.type!=="wi-preview")return;
+    if(e.data.content)renderContent(e.data.content);
+    if(e.data.photos)applyPhotos(e.data.photos,e.data.captions);
+  });
+  window.parent.postMessage({type:"wi-preview-ready"},location.origin);
+}
 route();
 
 /* ---------- ดอกไฮเดรนเยียเล็กปลิวตามลมทุกหน้า ---------- */
@@ -719,6 +733,7 @@ const form=document.getElementById("form"),att=()=>form.querySelector("input[nam
 form.addEventListener("change",()=>{const y=att()==="yes";["gWrap","dWrap"].forEach(i=>document.getElementById(i).hidden=!y)});
 let dbp=null;try{dbp=window.claude&&claude.use?claude.use("db"):null}catch(e){}
 form.addEventListener("submit",async e=>{
+  if(PREVIEW){e.preventDefault();document.getElementById("err").textContent="นี่คือตัวอย่าง ฟอร์มจะไม่ส่งจริง";return}
   e.preventDefault();const err=document.getElementById("err");err.textContent="";
   const name=document.getElementById("fName").value.trim();if(!name){err.textContent="กรุณากรอกชื่อของคุณ";document.getElementById("fName").focus();return}
   const yes=att()==="yes",rec={name,attending:yes,guests:yes?form.querySelector("input[name=g]:checked").value:"0",diet:yes?document.getElementById("fDiet").value.trim():"",

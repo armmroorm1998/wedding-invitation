@@ -81,6 +81,16 @@ input[type=file]{display:none}
 .lrow input[type=color]{padding:2px;height:36px;width:56px}
 .add{justify-self:start}
 @media(max-width:640px){.lrow{grid-template-columns:1fr!important}.lrow .acts{justify-content:flex-end}}
+.pv{position:fixed;inset:0;z-index:80;background:rgba(40,32,30,.55);display:flex;justify-content:flex-end}
+.pvin{background:#2e2523;width:min(100%,520px);height:100%;display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,.3);transition:width .3s}
+.pv.wide .pvin{width:100%}
+.pvh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;color:#f3ebe4;font-size:.85rem}
+.pvh b{font-weight:600;margin-right:auto}
+.pvh select,.pvh button{font:inherit;font-size:.82rem;border-radius:999px;border:1px solid #6b5853;background:#3d312e;color:#f3ebe4;padding:5px 12px;cursor:pointer}
+.pvh button[aria-pressed="true"]{background:#f3ebe4;color:#2e2523}
+.pvb{flex:1;display:flex;justify-content:center;overflow:auto;padding:0 12px 12px}
+.pvb iframe{border:0;background:#fff;border-radius:14px;width:390px;max-width:100%;height:100%;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.pv.wide .pvb iframe{width:100%;border-radius:8px}
 </style>
 </head>
 <body>
@@ -107,9 +117,19 @@ input[type=file]{display:none}
   <div class="row">
     <label class="sel" title="เว็บจริง = อัปโหลดขึ้น Vercel Blob แล้วเว็บเปลี่ยนทันที, ดาวน์โหลด .zip = ไฟล์สำหรับใส่ใน repo เอง">บันทึกไปที่
       <select id="target"><option value="vercel">เว็บจริง (Vercel)</option><option value="manual">ดาวน์โหลด .zip</option></select></label>
+    <button class="btn" id="pvBtn" type="button">ดูตัวอย่าง</button>
     <button class="btn pri" id="save" type="button" disabled>บันทึก</button>
   </div>
 </div></div>
+<div class="pv" id="pv" hidden role="dialog" aria-label="ตัวอย่างหน้าเว็บ">
+  <div class="pvin">
+    <div class="pvh"><b>ตัวอย่าง (ยังไม่ได้บันทึก)</b>
+      <select id="pvPage" aria-label="เลือกหน้า"><option value="">หน้าการ์ด</option><option value="intro">หน้าซอง</option><option value="details">รายละเอียด</option><option value="rsvp">RSVP</option><option value="story">เรื่องราว</option></select>
+      <button type="button" id="pvMobile" aria-pressed="true">มือถือ</button><button type="button" id="pvDesk" aria-pressed="false">จอคอม</button>
+      <button type="button" id="pvClose" aria-label="ปิดตัวอย่าง">ปิด ✕</button></div>
+    <div class="pvb"><iframe id="pvFrame" title="ตัวอย่างหน้าเว็บการ์ดเชิญ"></iframe></div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="file" accept="image/jpeg,image/png,image/webp">
 
@@ -201,6 +221,7 @@ let exT={};
 function queueExport(k){clearTimeout(exT[k]);exT[k]=setTimeout(()=>exportSlot(k),250)}
 
 function status(k){
+  if(typeof queuePreview==="function"&&typeof PV!=="undefined")queuePreview();
   const card=document.querySelector(`.slot[data-k="${k}"]`),st=S[k],tag=card.querySelector("[data-st]"),meta=card.querySelector("[data-meta]");
   card.querySelector("[data-reset]").disabled=!(st&&st.fresh);
   card.querySelector("input[type=range]").disabled=!(st&&st.fresh);
@@ -384,6 +405,32 @@ async function saveContent(){
     }
   }catch(err){toast(err.message||"บันทึกไม่สำเร็จ",1)}finally{contentSummary()}
 }
+
+/* ===================== ดูตัวอย่าง ===================== */
+var PV={urls:new Map(),t:0};
+function blobUrl(b){if(!PV.urls.has(b))PV.urls.set(b,URL.createObjectURL(b));return PV.urls.get(b)}
+function draft(){
+  const photos=Object.assign({},current.photos),captions=Object.assign({},current.captions);
+  SLOTS.forEach(s=>{const st=S[s.k];if(st&&st.fresh&&st.blob)photos[s.k]=blobUrl(st.blob);else if(st&&st.cleared)photos[s.k]="";
+    if(s.cap){const v=$("c-"+s.k).value.trim();if(v)captions[s.k]=v}});
+  const content=CSNAP?collect():CDATA;
+  if(content&&!content.when)delete content.when;
+  return {type:"wi-preview",content,photos,captions};
+}
+function sendPreview(){const f=$("pvFrame");if($("pv").hidden||!f.contentWindow)return;try{f.contentWindow.postMessage(draft(),location.origin)}catch(e){}}
+function queuePreview(){clearTimeout(PV.t);PV.t=setTimeout(sendPreview,300)}
+function loadPreview(){const v=$("pvPage").value;$("pvFrame").src=SITE+"?preview=1"+(v==="intro"?"&intro=1":"")+(v&&v!=="intro"?"#"+v:"")}
+addEventListener("message",e=>{if(e.origin===location.origin&&e.source===$("pvFrame").contentWindow&&e.data&&e.data.type==="wi-preview-ready")sendPreview()});
+$("pvBtn").onclick=()=>{$("pv").hidden=false;loadPreview()};
+$("pvClose").onclick=()=>{$("pv").hidden=true;$("pvFrame").src="about:blank"};
+$("pv").addEventListener("click",e=>{if(e.target.id==="pv")$("pvClose").click()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("pv").hidden)$("pvClose").click()});
+$("pvPage").onchange=loadPreview;
+$("pvMobile").onclick=()=>{$("pv").classList.remove("wide");$("pvMobile").setAttribute("aria-pressed","true");$("pvDesk").setAttribute("aria-pressed","false")};
+$("pvDesk").onclick=()=>{$("pv").classList.add("wide");$("pvDesk").setAttribute("aria-pressed","true");$("pvMobile").setAttribute("aria-pressed","false")};
+$("cform").addEventListener("input",queuePreview);
+$("grid").addEventListener("input",queuePreview);
+$("cform").addEventListener("click",e=>{if(e.target.closest("button"))queuePreview()});
 </script>
 </body>
 </html>
