@@ -37,7 +37,7 @@ npx vercel dev       # รันพร้อม API เหมือนบน Ver
 ### ตั้งค่าบน Vercel (ครั้งเดียว)
 
 1. Import repo นี้ใน Vercel (Framework Preset: **Other**, ไม่ต้องมี Build Command)
-2. แท็บ **Storage** → Create → **Blob** → Connect เข้ากับโปรเจคนี้ (จะเพิ่ม `BLOB_READ_WRITE_TOKEN` ให้อัตโนมัติ)
+2. แท็บ **Storage** → Create → **Blob** → Connect เข้ากับโปรเจคนี้ (จะเพิ่ม `BLOB_STORE_ID` หรือ `BLOB_READ_WRITE_TOKEN` ให้อัตโนมัติ)
 3. **Settings → Environment Variables** เพิ่ม `ADMIN_PASSWORD` = รหัสผ่านที่ยาวและเดายาก
 4. Redeploy แล้วเปิด `https://<โดเมน>/manage-admin/`
 

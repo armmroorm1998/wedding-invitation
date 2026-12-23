@@ -11,8 +11,9 @@ export const json = (data, status = 200) =>
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
   });
 
+// Vercel รุ่นใหม่เชื่อม Blob ผ่าน OIDC (ใช้ BLOB_STORE_ID) ส่วนแบบเดิมใช้ BLOB_READ_WRITE_TOKEN
 export function storageReady() {
-  return Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+  return Boolean(process.env.BLOB_STORE_ID || process.env.BLOB_READ_WRITE_TOKEN);
 }
 
 // ตรวจรหัสผ่านจาก header x-admin-password เทียบกับ env ADMIN_PASSWORD
